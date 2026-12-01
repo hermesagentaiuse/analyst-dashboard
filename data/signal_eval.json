@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T16:41:47.611892+00:00",
+ "generated_at": "2026-12-01T17:28:20.354959+00:00",
  "benchmark": "0050",
  "entry": "提及隔一個交易日收盤進場（避免用到節目當下還不知道的價格）",
  "period": {
@@ -7,7 +7,7 @@
   "end": "2026-12-01"
  },
  "bench_ret_pct": -7.82,
- "labeled": 360,
+ "labeled": 2191,
  "all": {
   "n": 2191,
   "n5": 1955,
@@ -21,60 +21,82 @@
  "by_stance": [
   {
    "label": "看多",
-   "n": 172,
-   "n5": 172,
-   "n20": 144,
-   "excess5_avg": -0.62,
-   "beat5_pct": 37.0,
-   "excess20_avg": -6.98,
-   "excess20_med": -8.03,
-   "beat20_pct": 19.0
+   "n": 1062,
+   "n5": 948,
+   "n20": 688,
+   "excess5_avg": -3.06,
+   "beat5_pct": 30.0,
+   "excess20_avg": -9.66,
+   "excess20_med": -10.63,
+   "beat20_pct": 20.0
   },
   {
    "label": "看空",
-   "n": 39,
-   "n5": 39,
-   "n20": 33,
-   "excess5_avg": -3.89,
-   "beat5_pct": 21.0,
-   "excess20_avg": -10.25,
-   "excess20_med": -11.89,
-   "beat20_pct": 9.0
+   "n": 161,
+   "n5": 137,
+   "n20": 73,
+   "excess5_avg": -1.99,
+   "beat5_pct": 34.0,
+   "excess20_avg": -9.76,
+   "excess20_med": -10.42,
+   "beat20_pct": 18.0
   },
   {
    "label": "只是提到",
-   "n": 149,
-   "n5": 149,
-   "n20": 140,
-   "excess5_avg": -2.66,
-   "beat5_pct": 29.0,
-   "excess20_avg": -7.18,
-   "excess20_med": -7.19,
-   "beat20_pct": 24.0
-  },
-  {
-   "label": "尚未標記",
-   "n": 1831,
-   "n5": 1595,
-   "n20": 1160,
-   "excess5_avg": -2.22,
-   "beat5_pct": 37.0,
-   "excess20_avg": -4.61,
-   "excess20_med": -3.16,
-   "beat20_pct": 40.0
+   "n": 968,
+   "n5": 870,
+   "n20": 716,
+   "excess5_avg": -1.18,
+   "beat5_pct": 43.0,
+   "excess20_avg": -0.47,
+   "excess20_med": 0.89,
+   "beat20_pct": 53.0
   }
  ],
  "by_channel_bull": [
   {
+   "label": "鐘崑禎",
+   "n": 598,
+   "n5": 545,
+   "n20": 390,
+   "excess5_avg": -3.93,
+   "beat5_pct": 29.0,
+   "excess20_avg": -10.41,
+   "excess20_med": -12.7,
+   "beat20_pct": 19.0
+  },
+  {
    "label": "何基鼎",
-   "n": 172,
-   "n5": 172,
+   "n": 224,
+   "n5": 197,
    "n20": 144,
-   "excess5_avg": -0.62,
+   "excess5_avg": -0.81,
    "beat5_pct": 37.0,
    "excess20_avg": -6.98,
    "excess20_med": -8.03,
    "beat20_pct": 19.0
+  },
+  {
+   "label": "郭哲榮",
+   "n": 187,
+   "n5": 165,
+   "n20": 131,
+   "excess5_avg": -3.45,
+   "beat5_pct": 21.0,
+   "excess20_avg": -10.61,
+   "excess20_med": -9.79,
+   "beat20_pct": 23.0
+  },
+  {
+   "label": "張震",
+   "n": 53,
+   "n5": 41,
+   "n20": 23,
+   "excess5_avg": -0.66,
+   "beat5_pct": 41.0,
+   "excess20_avg": -8.4,
+   "excess20_med": -11.38,
+   "beat20_pct": 35.0
   }
  ],
  "by_channel": [
