@@ -209,7 +209,8 @@ export class Viewer{
     this.renderer.setClearColor(0x0f141c,1);
     const cv=this.canvas=this.renderer.domElement; cv.className='v3canvas';
     this.lines=document.createElementNS('http://www.w3.org/2000/svg','svg'); this.lines.setAttribute('class','v3lines');
-    this.linePath=document.createElementNS('http://www.w3.org/2000/svg','path'); this.lines.appendChild(this.linePath);
+    const mkPath=cls=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',cls);this.lines.appendChild(p);return p;};
+    this.linePath=mkPath('ln'); this.dotPath=mkPath('dot'); this.hlLine=mkPath('ln hl'); this.hlDot=mkPath('dot hl');
     this.labelsEl=document.createElement('div'); this.labelsEl.className='v3labels';
     // 實物說明面板＋顏色模式切換（實物材質／股價指標色）
     this.infoEl=document.createElement('div'); this.infoEl.className='v3info';
@@ -218,7 +219,7 @@ export class Viewer{
     this.colorBtn=document.createElement('button'); this.colorBtn.type='button';
     this.colorBtn.title='切換：實物材質顏色／依股價指標著色';
     this.toolsEl.appendChild(this.colorBtn);
-    stage.append(cv,this.lines,this.labelsEl,this.infoEl,this.toolsEl);
+    stage.append(cv,this.lines,this.labelsEl,this.toolsEl,this.infoEl);
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure=1.05;
     this.scene=new THREE.Scene();
     try{this.scene.environment=studioEnv(this.renderer);}catch(e){}
@@ -260,10 +261,18 @@ export class Viewer{
     const anyDetail=this.blocks.some(x=>x.detail);
     this.colorBtn.textContent=this.colorMode==='real'?'🎨 實物色':'📊 指標色';
     this.toolsEl.style.display=anyDetail?'':'none';
-    if(!b){this.infoEl.innerHTML=anyDetail?'<span class="v3i-h">👆 指向或點選零件，看它在實物裡是什麼、做什麼</span>':'';this.infoEl.classList.toggle('on',anyDetail);return;}
-    const note=(b.it.detail&&b.it.detail.note)||b.node.desc||'';
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    this.infoEl.innerHTML=`<b>${esc(b.node.name)}</b>${b.node.qty_label?` <span class="qty">${esc(b.node.qty_label)}</span>`:''}${note?`<div>${esc(note)}</div>`:''}`;
+    const o=this.o||{}, extra=n=>o.extraHtml?o.extraHtml(n):'';
+    if(!b){ // 沒指到零件：介紹目前拆開的這一層
+      const F=this.focusInfo; if(!F){this.infoEl.innerHTML='';this.infoEl.classList.remove('on');return;}
+      const n=this.blocks.length;
+      this.infoEl.innerHTML=`<div class="v3i-t">🔍 正在拆解</div><b>${esc(F.node.name)}</b>${F.node.qty_label?` <span class="qty">${esc(F.node.qty_label)}</span>`:''}`+
+        `${F.note?`<div class="v3i-d">${esc(F.note)}</div>`:''}<div class="v3i-h">拆成 ${n} 個部分・點左右的標籤（或模型上的零件）往下一層拆；滑過看說明</div>`;
+      this.infoEl.classList.add('on');return;}
+    const note=(b.it.detail&&b.it.detail.note)||b.node.desc||'';
+    const kids=(b.node.children||[]).length;
+    this.infoEl.innerHTML=`<b>${esc(b.node.name)}</b>${b.node.qty_label?` <span class="qty">${esc(b.node.qty_label)}</span>`:''}${extra(b.node)}`+
+      `${note?`<div class="v3i-d">${esc(note)}</div>`:''}${kids?`<div class="v3i-h">⤵ 點一下拆開，裡面還有 ${kids} 項</div>`:''}`;
     this.infoEl.classList.add('on');
   }
   _setMouse(e){const r=this.canvas.getBoundingClientRect();this.mouse=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);}
@@ -286,7 +295,7 @@ export class Viewer{
     const w=Math.max(1,this.stage.clientWidth), h=Math.max(1,this.stage.clientHeight);
     this.renderer.setSize(w,h,false); this.canvas.style.width=w+'px'; this.canvas.style.height=h+'px';
     this.lines.setAttribute('viewBox',`0 0 ${w} ${h}`);
-    this.camera.aspect=w/h; this.camera.updateProjectionMatrix(); this.dirty=true;
+    this.camera.aspect=w/h; this._applyOffset(); this.dirty=true; this._lastColW=null;
   }
   _clear(){
     for(const b of this.blocks){b.label.remove();}
@@ -301,6 +310,8 @@ export class Viewer{
     this._clear();
     const L=computeLayout(o.product,o.focus,o.isRoot), {preset,items,ghosts}=L;
     this.preset=preset; this.ghosts=[]; this.view=L.view||null;
+    const fp=o.isRoot?null:partFor(o.product.id,o.focus.code);
+    this.focusInfo={node:o.focus,note:(fp&&fp.note)||o.focus.desc||''};
     const cache=geoCache();
     const recenter=g=>{const bx=new THREE.Box3().setFromObject(g);if(bx.isEmpty())return {c:new THREE.Vector3(),s:new THREE.Vector3(.1,.1,.1)};
       const c=bx.getCenter(new THREE.Vector3()), s=bx.getSize(new THREE.Vector3());for(const ch of g.children)ch.position.sub(c);return {c,s};};
@@ -377,26 +388,40 @@ export class Viewer{
   fit(){
     if(!this.box)return;
     const c=this.box.getCenter(new THREE.Vector3()), r=Math.max(.5,this.box.getSize(new THREE.Vector3()).length()/2);
-    const fov=THREE.MathUtils.degToRad(this.camera.fov), hfov=2*Math.atan(Math.tan(fov/2)*this.camera.aspect);
-    const sz=this.box.getSize(new THREE.Vector3()), tall=sz.y>1.6*Math.max(sz.x,sz.z);
-    const dist=r/Math.sin(Math.min(fov,hfov)/2)*(tall?1.02:.82);
+    // 依外框 8 個角的實際投影反覆調整距離：模型填滿「左右標籤欄之間」的區域
+    const W=Math.max(1,this.stage.clientWidth), H=Math.max(1,this.stage.clientHeight), side=this._sideW()+26;
+    const top=44, bot=this._infoH()+8, fx=Math.max(.3,(W-2*side)/W), ndcC=(bot-top)/H, fy=(H-top-bot)/H*.94;
+    this._applyOffset();
     const dir=new THREE.Vector3(...(this.view||[.85,.55,1.45])).normalize();
+    const mn=this.box.min, mx=this.box.max, corners=[];
+    for(const x of [mn.x,mx.x])for(const y of [mn.y,mx.y])for(const z of [mn.z,mx.z])corners.push(new THREE.Vector3(x,y,z));
+    let dist=r*2.5;
+    for(let k=0;k<8;k++){
+      this.camera.position.copy(c).addScaledVector(dir,dist); this.camera.lookAt(c);
+      this.camera.near=dist/100; this.camera.far=dist*20; this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld();
+      let ex=0,ey=0; for(const p of corners){const v=p.clone().project(this.camera);ex=Math.max(ex,Math.abs(v.x));ey=Math.max(ey,Math.abs(v.y-ndcC));}
+      const s=Math.max(ex/fx,ey/fy); if(!isFinite(s)||s<=0)break;
+      dist*=1+(s-1)*.8; dist=Math.max(r*.6,dist);
+    }
     this.camera.position.copy(c).addScaledVector(dir,dist);
     this.camera.near=dist/100; this.camera.far=dist*20; this.camera.updateProjectionMatrix();
-    this.controls.target.copy(c); this.controls.minDistance=r*.25; this.controls.maxDistance=r*6; this.controls.update();
+    this.controls.target.copy(c); this.controls.minDistance=r*.2; this.controls.maxDistance=r*6; this.controls.update();
     this.dirty=true;
   }
   // o: {key, product, focus, isRoot, selected, explode, startT, colorOf(node), baseColorOf, labelHtml(node), hitOf(node)->'full'|'part'|null|undefined, onlyTheme}
   show(o){
     this.o=o;
-    if(o.key!==this.key){
-      this.key=o.key; this._build(o); this.fit();
+    const fresh=o.key!==this.key;
+    if(fresh){
+      this.key=o.key; this._build(o);
       this.t=o.startT!=null?o.startT:(o.explode?1:0); this.target=this.t; this.anim=null;
     }
     this.setExploded(!!o.explode);
     this.selected=o.selected; this.hover=null;
     for(const b of this.blocks){b.label.innerHTML=o.labelHtml?o.labelHtml(b.node):b.node.name;b.lw=0;}
-    this._restyle(); this.dirty=true;
+    this._restyle();
+    if(fresh)this.fit();
+    this.dirty=true;
   }
   setExploded(on){
     const to=on?1:0; if(to===this.target&&!this.anim&&this.t===to)return;
@@ -452,38 +477,54 @@ export class Viewer{
     this.renderer.render(this.scene,this.camera);
     this._layoutLabels();
   }
+  _colW(){return Math.round(Math.max(96,Math.min(176,this.stage.clientWidth*.27)));}
+  // 主點往上移：模型置中在「上方工具列」與「下方說明條」之間
+  _applyOffset(){const W=Math.max(1,this.stage.clientWidth),H=Math.max(1,this.stage.clientHeight),s=(this._infoH()+8-44)/2;
+    if(Math.abs(s)>1)this.camera.setViewOffset(W,H,0,s,W,H);else this.camera.clearViewOffset();this.camera.updateProjectionMatrix();}
+  _infoH(){return this.infoEl.classList.contains('on')?this.infoEl.offsetHeight:0;}
+  _sideW(){let w=0;for(const b of this.blocks){const L=b.label;if(!L.offsetWidth){L.classList.remove('off');}w=Math.max(w,L.offsetWidth);}return Math.min(this._colW(),w||this._colW());}
+  // 標註式排版：每個模組在實物上一個圓點，拉引線到左右兩欄的標籤（依螢幕位置分邊、上下排序，不交叉不重疊）
   _layoutLabels(){
-    const W=this.stage.clientWidth, H=this.stage.clientHeight, cam=this.camera.position;
-    const showAll=this.t>.6, placed=[]; let d='';
-    const pr=b=>(b.code===this.selected?0:b.code===this.hover?1:2);
-    const order=this.blocks.map(b=>({b,dist:b.inst[0].g.position.distanceTo(cam)})).sort((x,y)=>pr(x.b)-pr(y.b)||x.dist-y.dist);
-    const over=(a)=>placed.some(p=>a.x<p.x+p.w+3&&a.x+a.w+3>p.x&&a.y<p.y+p.h+2&&a.y+a.h+2>p.y);
-    for(const {b} of order){
-      const L=b.label, must=pr(b)<2;
-      if(!b.visible||(!showAll&&!must)){L.classList.add('off');continue;}
-      const p0=b.inst[0].g.position, v=p0.clone(); v.y+=b.anchorY; v.project(this.camera);
+    const W=this.stage.clientWidth, H=this.stage.clientHeight, colW=this._colW();
+    if(this._lastColW!==colW){this._lastColW=colW;this.labelsEl.style.setProperty('--v3colw',colW+'px');for(const b of this.blocks)b.lw=0;}
+    const top=this.toolsEl.style.display==='none'?8:44;
+    const bottom=H-this._infoH()-8;
+    const pts=[];
+    for(const b of this.blocks){
+      const L=b.label;
+      if(!b.visible){L.classList.add('off');continue;}
+      const v=b.inst[0].g.position.clone().project(this.camera);
       if(v.z>1||v.z<-1){L.classList.add('off');continue;}
-      const c=p0.clone().project(this.camera);
-      const ax=(v.x*.5+.5)*W, ay=(-v.y*.5+.5)*H, cx=(c.x*.5+.5)*W, cy=(-c.y*.5+.5)*H;
       if(!b.lw){L.classList.remove('off');b.lw=L.offsetWidth;b.lh=L.offsetHeight;}
-      const w=b.lw,h=b.lh, s=h+4; let ok=null;
-      // 候選位置：正上方 → 右側/左側（對準塊中心，適合火箭這種細長外形）→ 逐步上下錯開
-      const cands=[[ax-w/2,ay-h-10,ax,ay],[cx+16,cy-h/2,cx,cy],[cx-w-16,cy-h/2,cx,cy]];
-      for(let k=1;k<=3;k++)cands.push([ax-w/2,ay-h-10-k*s,ax,ay],[cx+16,cy-h/2-k*s,cx,cy],[cx-w-16,cy-h/2-k*s,cx,cy],[cx+16,cy-h/2+k*s,cx,cy],[cx-w-16,cy-h/2+k*s,cx,cy],[ax-w/2,ay+10+(k-1)*s,ax,ay]);
-      let anc=null;
-      for(const [x,y,qx,qy] of cands){
-        const r={x:Math.max(2,Math.min(W-w-2,x)),y,w,h};
-        if(r.y<2||r.y+h>H-2)continue;
-        if(!over(r)){ok=r;anc=[qx,qy];break;}
-      }
-      if(!ok&&must){ok={x:Math.max(2,Math.min(W-w-2,ax-w/2)),y:Math.max(2,Math.min(H-h-2,ay-h-10)),w,h};anc=[ax,ay];}
-      if(!ok){L.classList.add('off');continue;}
-      placed.push(ok); L.classList.remove('off');
-      L.style.transform=`translate(${ok.x.toFixed(1)}px,${ok.y.toFixed(1)}px)`;
-      const lx=Math.max(ok.x,Math.min(ok.x+w,anc[0])), ly=Math.max(ok.y,Math.min(ok.y+h,anc[1]));
-      if(Math.hypot(lx-anc[0],ly-anc[1])>5)d+=`M${lx.toFixed(1)} ${ly.toFixed(1)}L${anc[0].toFixed(1)} ${anc[1].toFixed(1)}`;
+      pts.push({b,ax:(v.x*.5+.5)*W,ay:(-v.y*.5+.5)*H});
     }
-    this.linePath.setAttribute('d',d);
+    // 依螢幕 x 對半分左右兩欄
+    pts.sort((p,q)=>p.ax-q.ax);
+    const half=Math.ceil(pts.length/2), cols=[pts.slice(0,half),pts.slice(half)];
+    if(pts.length===1)cols.reverse();
+    let d='',dd='',hd='',hdd='';
+    cols.forEach((col,ci)=>{
+      col.sort((p,q)=>p.ay-q.ay);
+      // 1D 排版：先往下推開，超出底部再往上推回
+      // 依引線起點的上下順序，平均分布在整欄高度（間距上限 30px，整組對齊模組群的垂直中心）
+      if(!col.length)return;
+      const sumH=col.reduce((t,c)=>t+c.b.lh,0), n=col.length, avail=bottom-top;
+      const g=n>1?Math.max(2,Math.min(30,(avail-sumH)/(n-1))):0, tot=sumH+g*(n-1);
+      const mid=col.reduce((t,c)=>t+c.ay,0)/n;
+      let y=Math.max(top,Math.min(bottom-tot,mid-tot/2));
+      for(const c of col){c.y=y;y+=c.b.lh+g;}
+      for(const c of col){
+        const b=c.b,L=b.label,w=b.lw,h=b.lh;
+        const x=ci===0?8:W-8-w, ex=ci===0?x+w:x, my=c.y+h/2, elb=ci===0?ex+14:ex-14;
+        L.classList.remove('off'); L.classList.toggle('right',ci===1);
+        L.style.transform=`translate(${x.toFixed(1)}px,${c.y.toFixed(1)}px)`;
+        const seg=`M${c.ax.toFixed(1)} ${c.ay.toFixed(1)}L${elb.toFixed(1)} ${my.toFixed(1)}L${ex.toFixed(1)} ${my.toFixed(1)}`;
+        const dot=`M${(c.ax-3.5).toFixed(1)} ${c.ay.toFixed(1)}a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0`;
+        if(b.code===this.hover||b.code===this.selected){hd+=seg;hdd+=dot;}else{d+=seg;dd+=dot;}
+      }
+    });
+    this.linePath.setAttribute('d',d); this.dotPath.setAttribute('d',dd);
+    this.hlLine.setAttribute('d',hd); this.hlDot.setAttribute('d',hdd);
   }
   // 測試/除錯用
   screenPos(code){

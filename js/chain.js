@@ -91,7 +91,7 @@ function renderProduct(pid,nodeCode){
   if(view==='3d'){
     const F=v3Focus(p,info);
     h+=`<div class="clay3"><div class="v3wrap">${v3BarHtml(p,F,info)}<div id="v3slot" class="v3stage"><div class="v3msg">載入 3D 引擎…</div></div>
-      <div class="v3hint">拖曳旋轉・滾輪／雙指縮放・右鍵拖曳平移｜點模組＝看說明，再點一次或按「進入」往下拆一層</div></div>
+      <div class="v3hint">拖曳旋轉・滾輪／雙指縮放・右鍵拖曳平移｜點標籤或模型上的零件＝直接拆開那一層・滑過看說明・「⬅ 上一層」返回</div></div>
       <div class="cpanel" id="cpanel">${panelHtml(info)}</div></div>`;
     if(V3.inst&&V3.stage){keep=V3.stage;keep.remove();} // 保留 WebGL 畫布，換頁面其餘部分
   }else{
@@ -282,7 +282,7 @@ function renderTheme(tid){
 }
 
 // —— 🧊 3D 拆解圖（viewer3d.js 以 ES module 延遲載入；WebGL 不可用時退回樹狀）——
-const V3_VER='20261119a'; // 改 viewer3d.js 時更新，避開瀏覽器模組快取
+const V3_VER='20261201d'; // 改 viewer3d.js 時更新，避開瀏覽器模組快取
 const V3={inst:null,stage:null,modP:null,tok:0,pid:null,focus:null,exploded:false,nextStart:null,gl:null,failed:false,why:''};
 function webglOK(){
   if(V3.gl!=null)return V3.gl;
@@ -338,14 +338,17 @@ function v3Pick(code){
   const p=Concepts.product(V3.pid); if(!p)return;
   const sel=decodeURIComponent((location.hash.split('/')[3])||'')||p.root.code;
   const info=Concepts.nodes.get(p.id+'|'+code); if(!info)return;
-  if(code===sel&&code!==V3.focus&&info.node.children.length)v3Enter(p,code); // 再點一次＝進入
-  else v3Go(p,code);
+  if(code!==V3.focus&&info.node.children.length)v3Enter(p,code); // 點一下＝拆開這個模組
+  else if(code!==sel)v3Go(p,code);
 }
 function v3LabelHtml(n){
   const r=metricValue(ChainUI.metric,Concepts.subtreeTwCodes(n));
-  return `<div class="v3n">${esc(n.name)}${n.qty_label?` <span class="qty">${esc(n.qty_label)}</span>`:''}</div>
-    <div class="v3m"><i style="background:${metricColor(ChainUI.metric,r.v)}"></i>${esc(metricText(ChainUI.metric,r.v))} <small>${r.n}/${r.m}</small></div>
-    ${n.children.length?`<div class="v3k">可再拆 ${n.children.length} 項 ⤵</div>`:''}`;
+  return `<div class="v3n"><span><i class="v3d" style="background:${metricColor(ChainUI.metric,r.v)}"></i>${esc(n.name)}${n.qty_label?` <span class="qty">${esc(n.qty_label)}</span>`:''}</span></div>
+    ${n.children.length?`<span class="v3k">⤵ 拆開 ${n.children.length} 項</span>`:''}`;
+}
+function v3MetricHtml(n){
+  const r=metricValue(ChainUI.metric,Concepts.subtreeTwCodes(n));
+  return `<span class="v3i-m"><i class="v3d" style="background:${metricColor(ChainUI.metric,r.v)}"></i>${esc(metricText(ChainUI.metric,r.v))}（${r.n}/${r.m} 檔）</span>`;
 }
 async function v3Mount(p,S,keep){
   const tok=++V3.tok;
@@ -367,8 +370,7 @@ async function v3Mount(p,S,keep){
   let startT;
   if(V3.inst.key!==key){
     if(V3.nextStart!=null)startT=V3.nextStart;
-    else if(F.depth>1){V3.exploded=true;startT=0;}   // 直接開子層：組合→自動拆開
-    else startT=V3.exploded?1:0;
+    else{V3.exploded=true;startT=0;}   // 每一層打開時：組合→自動拆開，模組從實物位置拉出來
   }
   V3.nextStart=null;
   const ex=chainEl().querySelector('#v3ex'); if(ex){ex.classList.toggle('on',V3.exploded);ex.textContent=V3.exploded?'🧲 組合':'💥 拆解';}
@@ -382,5 +384,5 @@ async function v3Mount(p,S,keep){
   }):null;
   const colorOf=n=>metricColor(ChainUI.metric,metricValue(ChainUI.metric,Concepts.subtreeTwCodes(n)).v);
   V3.inst.show({key,product:p,focus:F.node,isRoot:F.depth===1,selected:S.node===F.node?null:S.node.code,
-    explode:V3.exploded,startT,colorOf,labelHtml:v3LabelHtml,hitOf,onlyTheme:ChainUI.onlyTheme});
+    explode:V3.exploded,startT,colorOf,labelHtml:v3LabelHtml,extraHtml:v3MetricHtml,hitOf,onlyTheme:ChainUI.onlyTheme});
 }
