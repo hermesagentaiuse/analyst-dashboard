@@ -138,7 +138,7 @@ function mentionsBy(code){
 // —— 上色指標：節點值＝子孫台股供應商的中位數（提及數為加總）——
 const METRICS={
   ret90:{label:'90 日報酬',unit:'%',get:c=>STATS[c]&&STATS[c].ret_90d_pct,agg:median,mid:0,span:30},
-  win20:{label:'提及後 20 日勝率',unit:'%',get:c=>STATS[c]&&STATS[c].win_rate_20d_pct,agg:median,mid:50,span:40},
+  beat20:{label:'提及後 20 日跑贏 0050 比例',unit:'%',get:c=>STATS[c]&&STATS[c].beat_20d_pct,agg:median,mid:50,span:40},
   ment:{label:'分析師 90 日提及數（加總）',unit:'次',get:c=>STATS[c]&&STATS[c].mentions_90d,agg:sum,seq:true,max:150},
   rsi:{label:'RSI14（頻道/持股快照）',unit:'',get:c=>QUOTE[c]&&QUOTE[c].rsi14,agg:median,mid:50,span:25},
   pos:{label:'距 90 日高點',unit:'%',get:c=>{const s=STATS[c];return s&&s.hi90?(s.last/s.hi90-1)*100:null;},agg:median,mid:-20,span:20},

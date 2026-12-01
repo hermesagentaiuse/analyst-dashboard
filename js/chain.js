@@ -145,7 +145,7 @@ function supplierTable(n){
   const sups=n.suppliers||[];
   if(!sups.length)return `<div class=neu style="font-size:12px">此節點未直接列供應商${n.children.length?'（見子節點）':''}</div>`;
   const pfSet=new Set(((PF&&PF.stocks)||[]).map(s=>s.code));
-  let h=`<div class="tw-wrap"><table class="stbl"><thead><tr><th>公司</th><th>角色</th><th>可信度</th><th>價格/漲跌</th><th>90日%</th><th>提及（分析師）</th><th>勝率5/20</th></tr></thead><tbody>`;
+  let h=`<div class="tw-wrap"><table class="stbl"><thead><tr><th>公司</th><th>角色</th><th>可信度</th><th>價格/漲跌</th><th>90日%</th><th>提及（分析師）</th><th title="提及後 5/20 個交易日跑贏 0050 的比例">贏大盤5/20</th></tr></thead><tbody>`;
   const sorted=[...sups].sort((a,b)=>(b.primary?1:0)-(a.primary?1:0));
   for(const s of sorted){
     const conf=s.confidence==='inferred'?'<span class="cb cb-inf">推測</span>':(s.confidence==='reported'?(s.source&&safeUrl(s.source.url)?`<a class="cb cb-rep" href="${esc(safeUrl(s.source.url))}" target=_blank rel="noopener noreferrer" title="${esc((s.source.title||'')+' '+(s.source.date||''))}">報導↗</a>`:'<span class="cb cb-rep">報導</span>'):'—');
@@ -163,7 +163,7 @@ function supplierTable(n){
       <td>${lv(price)} <span class="${twc(q.chg_pct)}">${q.chg_pct!=null?fmt(q.chg_pct,'%'):''}</span></td>
       <td class="${twc(st&&st.ret_90d_pct)}">${fmt(st&&st.ret_90d_pct,'%')}</td>
       <td class="who">${st&&st.mentions_90d!=null?st.mentions_90d:(mb?mb.count:'—')}${who?`<div class=neu>${who}</div>`:''}</td>
-      <td>${st&&st.win_rate_5d_pct!=null?st.win_rate_5d_pct+'%':'—'} / ${st&&st.win_rate_20d_pct!=null?st.win_rate_20d_pct+'%':'—'}</td></tr>${partnersHtml(s)}`;
+      <td>${st&&st.beat_5d_pct!=null?st.beat_5d_pct+'%':'—'} / ${st&&st.beat_20d_pct!=null?st.beat_20d_pct+'%':'—'}</td></tr>${partnersHtml(s)}`;
   }
   return h+`</tbody></table></div><div class="foot" style="text-align:left">價格/漲跌與 RSI 取自頻道/持股快照（無則顯示 stats 收盤價、漲跌留空）；可點列開啟個股抽屜。顏色採台股紅漲綠跌。</div>`;
 }
@@ -263,12 +263,12 @@ function renderTheme(tid){
   if(!t){chainEl().innerHTML=emptyState('找不到題材：'+esc(tid));return;}
   const keys=(t.nodes||[]).flatMap(c=>Concepts.codeIdx.get(c)||[]);
   const codes=[...Concepts.themeTwCodes(t)];
-  const ret=metricValue('ret90',codes), win=metricValue('win20',codes), men=metricValue('ment',codes);
+  const ret=metricValue('ret90',codes), win=metricValue('beat20',codes), men=metricValue('ment',codes);
   let h=`<div class="crumb"><a href="#/chain">🧩 產業鏈</a> › 題材 › <b>${esc(t.name)}</b></div>${srcNote()}
     <p class="np-d">${esc(t.desc||'')}</p>
     <div class="pc-s" style="margin-bottom:10px"><span><b>${keys.length}</b> 節點</span><span><b>${codes.length}</b> 台股（含子節點）</span>
     <span>90日中位 <b class="${twc(ret.v)}">${metricText('ret90',ret.v)}</b> <small class=neu>${ret.n}/${ret.m}</small></span>
-    <span>20日勝率中位 <b>${metricText('win20',win.v)}</b></span><span>提及 <b>${men.v!=null?Math.round(men.v):'—'}</b></span></div>`;
+    <span>20日贏大盤中位 <b>${metricText('beat20',win.v)}</b></span><span>提及 <b>${men.v!=null?Math.round(men.v):'—'}</b></span></div>`;
   if(!keys.length)h+=`<div class=neu>此題材的節點在產品樹中找不到對應</div>`;
   for(const k of keys){
     const info=Concepts.nodes.get(k); if(!info)continue;

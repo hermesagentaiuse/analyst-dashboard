@@ -47,7 +47,8 @@ function fundHtml(f,missingMsg){
   } else html+=`<tr><td colspan=2 class=neu>${missingMsg}</td></tr></table>`;
   return html+`</div>`;
 }
-// 🗓 提及時間軸
+// 🗓 提及時間軸（立場由 stance_label.py 以本機 AI 判讀）
+const STANCE_TAG={bull:['看多','t-bull'],bear:['看空','t-bear'],neutral:['只是提到','t-neu']};
 function timelineHtml(code,limit,title){
   let html=`<div class=sec><h4>${title}</h4><div class=tl>`;
   if(MENT&&MENT.events){
@@ -55,7 +56,8 @@ function timelineHtml(code,limit,title){
     if(!evs.length)html+=`<div class=neu>90 天內無提及紀錄</div>`;
     for(const e of evs){
       const vlink=e.video_id&&e.video_id!=='report'?` <a href="https://www.youtube.com/watch?v=${encodeURIComponent(e.video_id)}" target=_blank>▶影片</a>`:'';
-      html+=`<div class=ev><span class=who>${esc(e.channel_name)}</span> ${esc(e.date)}${vlink}<div class=sn>${esc(e.snippet||'')}</div></div>`;
+      const stc=STANCE_TAG[e.stance];
+      html+=`<div class=ev><span class=who>${esc(e.channel_name)}</span> ${esc(e.date)}${stc?` <span class="tag ${stc[1]}">${stc[0]}</span>`:''}${vlink}<div class=sn>${esc(e.snippet||'')}</div></div>`;
     }
   } else html+=`<div class=neu>時間軸資料載入中…</div>`;
   return html+`</div></div>`;
@@ -90,12 +92,12 @@ async function fillChainSec(code){
   }
   h+=`</div>`;
   if(peers.size){
-    h+=`<div style="margin-top:8px;font-size:12px;color:var(--mut)">同節點同業</div><div class="tw-wrap"><table class="ptbl"><thead><tr><th>公司</th><th>節點</th><th>90日%</th><th>勝率5/20</th><th>提及</th></tr></thead><tbody>`;
+    h+=`<div style="margin-top:8px;font-size:12px;color:var(--mut)">同節點同業</div><div class="tw-wrap"><table class="ptbl"><thead><tr><th>公司</th><th>節點</th><th>90日%</th><th>贏大盤5/20</th><th>提及</th></tr></thead><tbody>`;
     const rows=[...peers.values()].sort((a,b)=>((STATS[b.s.code]||{}).ret_90d_pct??-1e9)-((STATS[a.s.code]||{}).ret_90d_pct??-1e9));
     for(const {s,nodes} of rows){
       const st=STATS[s.code]||{};
       h+=`<tr ${STATS[s.code]?`data-go="#/stock/${encodeURIComponent(s.code)}"`:''}><td>${esc(s.code)} ${esc(s.name||st.name||'')}</td><td>${esc([...new Set(nodes)].join('、'))}</td>
-        <td class=${cls(st.ret_90d_pct)}>${fmt(st.ret_90d_pct,'%')}</td><td>${st.win_rate_5d_pct??'—'} / ${st.win_rate_20d_pct??'—'}</td><td>${st.mentions_90d??'—'}</td></tr>`;
+        <td class=${cls(st.ret_90d_pct)}>${fmt(st.ret_90d_pct,'%')}</td><td>${st.beat_5d_pct??'—'} / ${st.beat_20d_pct??'—'}</td><td>${st.mentions_90d??'—'}</td></tr>`;
     }
     h+=`</tbody></table></div>`;
   }
@@ -122,7 +124,9 @@ function openDrawer(code){
   const cells=[['90日報酬',st.ret_90d_pct,'%'],['年化波動',st.vol_ann_pct,'%'],['最大回撤',st.max_dd_pct,'%'],
     ['上漲天數',st.up_days_pct,'%'],['區間位置',st.pos_in_range_pct,'%'],['提及次數',st.mentions_90d,'次']];
   for(const [l,v,u] of cells) html+=`<div class=mini><div class=mv>${v!=null?v+u:'—'}</div><div>${l}</div></div>`;
-  if(st.win_rate_5d_pct!=null) html+=`<div class=mini><div class=mv>${st.win_rate_5d_pct}%</div><div>提及後5日勝率</div></div>`;
+  if(st.beat_20d_pct!=null) html+=`<div class=mini><div class="mv ${st.beat_20d_pct>=50?'up':'dn'}">${st.beat_20d_pct}%</div><div>提及後20日贏大盤</div></div>`;
+  if(st.excess_20d_avg!=null) html+=`<div class=mini><div class="mv ${st.excess_20d_avg>0?'up':'dn'}">${st.excess_20d_avg>0?'+':''}${st.excess_20d_avg}%</div><div>提及後20日平均超額（vs 0050）</div></div>`;
+  if(st.bull_n) html+=`<div class=mini><div class="mv ${st.bull_excess_20d_avg>0?'up':st.bull_excess_20d_avg!=null?'dn':''}">${st.bull_excess_20d_avg!=null?(st.bull_excess_20d_avg>0?'+':'')+st.bull_excess_20d_avg+'%':'—'}</div><div>其中看多 ${st.bull_n} 次的20日超額</div></div>`;
   if(st.avg_fwd5_pct!=null) html+=`<div class=mini><div class="mv ${st.avg_fwd5_pct>0?'up':'dn'}">${st.avg_fwd5_pct}%</div><div>提及後5日均漲跌</div></div>`;
   if(st.avg_fwd20_pct!=null) html+=`<div class=mini><div class="mv ${st.avg_fwd20_pct>0?'up':'dn'}">${st.avg_fwd20_pct}%</div><div>提及後20日均漲跌</div></div>`;
   html+=`</div></div>`;

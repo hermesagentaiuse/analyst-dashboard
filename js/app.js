@@ -1,14 +1,14 @@
 // 主頁：資料載入、分析師/持股分頁、主表篩選排序、報告
 'use strict';
 let MAN=null, cur=null, sortK='mentions', sortAsc=false, filters=new Set(), themeFilter='';
-let STATS={}, FUND={}, MENT=null, CHDATA={}, MARGIN=null, BIZ=null, PF=null, PFDATE=null, FLOW=null, SHORTCOV=null;
+let STATS={}, FUND={}, MENT=null, CHDATA={}, MARGIN=null, BIZ=null, PF=null, PFDATE=null, FLOW=null, SHORTCOV=null, EVAL=null;
 const CHIP_ORDER=['pf','all','zhangzhen','gd1788','we178','s178','gooaye'];
 const LAN_URL='http://edgexpert-dd4f.local:8090/';
 
 async function boot(){
   MAN=await jget('data/manifest.json'); if(!MAN){document.getElementById('updated').textContent='載入失敗';return}
   document.getElementById('updated').innerHTML='最後更新：'+esc(MAN.updated_at?new Date(MAN.updated_at).toLocaleString('zh-TW'):'—')+'　｜　點分析師切換、點欄位排序、點股票列看詳情　｜　'+lanLink('✏️ 管理我的持股','color:#d29922');
-  [STATS,FUND,MENT,MARGIN,FLOW,BIZ,PF,SHORTCOV]=await Promise.all(['stats','fundamentals','mentions','margin_ratio','flow_trends','biz_cycle','portfolio','short_cover'].map(n=>jget('data/'+n+'.json')));
+  [STATS,FUND,MENT,MARGIN,FLOW,BIZ,PF,SHORTCOV,EVAL]=await Promise.all(['stats','fundamentals','mentions','margin_ratio','flow_trends','biz_cycle','portfolio','short_cover','signal_eval'].map(n=>jget('data/'+n+'.json')));
   STATS=STATS||{}; FUND=FUND||{};
   renderMacro();
   const chips=document.getElementById('chips');
@@ -45,7 +45,7 @@ function pfRow(r){
   return {code:r.code,name:r.name,price:r.last,chg_pct:r.chg_pct,rsi14:r.rsi14,
     ma20:r.ma20,ma60:r.ma60,above_ma20:r.above_ma20,above_ma60:r.above_ma60,
     vol5_vs_vol20:r.volratio,mentions:r.heat?r.heat.mentions_90d:null,
-    win5:null,win20:null,ret90:r.ret_90d_pct,mdd:r.max_dd_pct,pos90:r.pos_in_range_pct,
+    beat5:null,beat20:null,ret90:r.ret_90d_pct,mdd:r.max_dd_pct,pos90:r.pos_in_range_pct,
     _pf:r};
 }
 async function selectPortfolio(){
@@ -131,8 +131,8 @@ function enrich(code,s,st){
     above_ma20:s?s.above_ma20:null,above_ma60:s?s.above_ma60:null,err:s?s.err:null,
     mentions:k.mentions_90d!=null?k.mentions_90d:(s&&s.mentions_90d)||null,
     channels_mentioning:k.channels_mentioning||null,
-    win5:k.win_rate_5d_pct!=null?k.win_rate_5d_pct:null,
-    win20:k.win_rate_20d_pct!=null?k.win_rate_20d_pct:null,
+    beat5:k.beat_5d_pct!=null?k.beat_5d_pct:null,
+    beat20:k.beat_20d_pct!=null?k.beat_20d_pct:null,
     ret90:k.ret_90d_pct!=null?k.ret_90d_pct:(s?s.chg_3mo_pct:null),
     mdd:k.max_dd_pct!=null?k.max_dd_pct:null,
     pos90:k.pos_in_range_pct!=null?k.pos_in_range_pct:(s?s.pos_52wk_pct:null),
@@ -154,12 +154,11 @@ function renderKpis(d){
   const rows=window._rows||[];
   const withStat=rows.filter(r=>r.mentions!=null);
   const nCh=Object.keys(MAN.channels).length;
-  const avgWin=withStat.filter(r=>r.win5!=null);
-  const aw=avgWin.length?Math.round(avgWin.reduce((a,r)=>a+r.win5,0)/avgWin.length):null;
+  const bull=EVAL&&(EVAL.by_stance||[]).find(g=>g.label==='看多');
   const cons=withStat.filter(r=>r.mentions>=3).length;
   document.getElementById('kpis').innerHTML=[
     ['股票池',rows.length],['分析師頻道',nCh],
-    ['共識≥3次',cons],['平均5日勝率',aw!=null?aw+'%':'—'],
+    ['共識≥3次',cons],['看多提及20日贏大盤',bull&&bull.beat20_pct!=null?bull.beat20_pct+'%':'—'],
     ['統計資料檔',Object.keys(STATS).length],['報告日',d&&d.report_date||'90天']
   ].map(([l,v])=>`<div class=kpi><div class=v>${v}</div><div class=l>${l}</div></div>`).join('');
 }
@@ -168,7 +167,29 @@ function renderAll(){
   renderKpis(null); renderTable(window._rows);
   document.getElementById('rpttitle').textContent='🔎 90 天全域共識模式：合併五頻道近期所有提及個股';
   const rb=document.getElementById('rptbody'); rb.className='rbody pre';
-  rb.textContent='點任意股票列 → 右側展開 8 項基本面檢查、90 日量化統計、分析師提及時間軸。共识數=90天內被提及次數（跨頻道）；勝率=提及後5/20個交易日上漲機率。';
+  rb.className='rbody'; rb.innerHTML=evalHtml();
+}
+// 🧪 訊號回測：提及之後，相對 0050 的表現（資料：signal_eval.json，由 kline_stats.py 產生）
+function evalHtml(){
+  const intro='點任意股票列 → 右側展開 8 項基本面檢查、90 日量化統計、分析師提及時間軸。共識數＝90 天內被提及次數（跨頻道）；贏大盤＝提及後 5/20 個交易日漲幅超過 0050 同期的比例。';
+  if(!EVAL||!EVAL.all)return `<p>${esc(intro)}</p>`;
+  const sg=v=>v==null?'—':(v>0?'+':'')+v+'%';
+  const row=g=>{const thin=g.n20<30;
+    return `<tr class="${thin?'ev-thin':''}"><td>${esc(g.label)}</td><td>${g.n20}${thin?' <span class=neu>樣本少</span>':''}</td>
+      <td class=${g.excess20_avg>0?'up':'dn'}>${sg(g.excess20_avg)}</td><td class=${g.excess20_med>0?'up':'dn'}>${sg(g.excess20_med)}</td>
+      <td class=${g.beat20_pct>=50?'up':'dn'}>${g.beat20_pct??'—'}${g.beat20_pct!=null?'%':''}</td><td>${g.beat5_pct??'—'}${g.beat5_pct!=null?'%':''}</td></tr>`;};
+  const tbl=(title,desc,all)=>{const gs=(all||[]).filter(g=>g.n20>0);return gs.length?`<h4 class=ev-h>${title}</h4><div class=ev-d>${desc}</div><div class="tw-wrap"><table class="stbl ev-t"><thead><tr><th>分組</th><th>筆數(20日)</th><th>20日平均超額</th><th>中位數</th><th>20日贏大盤</th><th>5日贏大盤</th></tr></thead><tbody>${gs.map(row).join('')}</tbody></table></div>`:'';};
+  const p=EVAL.period||{}, a=EVAL.all;
+  return `<p>${esc(intro)}</p>
+  <h3 class=ev-title>🧪 訊號回測：被提到之後，真的跑贏大盤嗎？</h3>
+  <div class=ev-sum>期間 ${esc(p.start||'—')} ～ ${esc(p.end||'—')}｜0050 同期 <b class=${EVAL.bench_ret_pct>0?'up':'dn'}>${sg(EVAL.bench_ret_pct)}</b>｜${esc(EVAL.entry||'')}｜共 ${a.n} 筆提及，已標立場 ${EVAL.labeled} 筆<br>
+  全部提及 20 日後平均 <b class=${a.excess20_avg>0?'up':'dn'}>${sg(a.excess20_avg)}</b>（相對 0050），跑贏大盤 <b>${a.beat20_pct}%</b>。<b>超過 50% 才代表比隨便買大盤好。</b></div>
+  ${tbl('依講者立場','「只是提到」不是預測；真正要檢驗的是「看多」那一列。',EVAL.by_stance)}
+  ${tbl('依頻道（只算看多的提及）','同樣喊多，不同人的準度差很多；樣本少於 30 筆的別當真。',EVAL.by_channel_bull)}
+  ${tbl('依頻道（全部提及）','',EVAL.by_channel)}
+  ${tbl('依提及前 20 日漲幅','檢查是不是在追高：已經大漲才被提到的，事後通常最差。',EVAL.by_runup)}
+  ${tbl('依熱門程度（90 天被提及次數）','大家都在講的股票，往往已經反映完了。',EVAL.by_heat)}
+  <div class=ev-note>怎麼讀：超額＝個股報酬 − 0050 同期報酬。只涵蓋最近約 90 天、單一段行情，換成多頭可能不同；立場由本機 AI 判讀逐字稿，會有誤判。這是對資訊來源的體檢，不是買賣建議。</div>`;
 }
 function setupThemeFilter(){
   const sel=document.getElementById('themeSel');
@@ -213,8 +234,8 @@ function renderTable(rows){
     return `<tr data-code="${esc(s.code)}"><td>${esc(s.code)}</td><td style="text-align:left">${esc(s.name||'')}</td><td>${fmt(s.price)}</td>
     <td class=${cls(s.chg_pct)}>${fmt(s.chg_pct,'%')}</td>
     <td>${s.mentions!=null?s.mentions:'—'}</td>
-    <td class=${s.win5!=null?(s.win5>=50?'up':'dn'):'neu'}>${s.win5!=null?s.win5+'%':'—'}</td>
-    <td class=${s.win20!=null?(s.win20>=50?'up':'dn'):'neu'}>${s.win20!=null?s.win20+'%':'—'}</td>
+    <td class=${s.beat5!=null?(s.beat5>=50?'up':'dn'):'neu'}>${s.beat5!=null?s.beat5+'%':'—'}</td>
+    <td class=${s.beat20!=null?(s.beat20>=50?'up':'dn'):'neu'}>${s.beat20!=null?s.beat20+'%':'—'}</td>
     <td class=${cls(s.ret90)}>${fmt(s.ret90,'%')}</td><td class=${cls(s.mdd)}>${fmt(s.mdd,'%')}</td>
     <td>${fmt(s.rsi14)}</td><td>${fmt(s.vol5_vs_vol20,'x')}</td><td style="text-align:left">${tags}</td></tr>`;
   }).join('');
