@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>分析師標的量化儀表板 — Analyst Dashboard</title>
-<link rel="stylesheet" href="css/main.css?v=20261202">
+<link rel="stylesheet" href="css/main.css?v=20261203">
 <link rel="stylesheet" href="css/chain.css?v=20261201d">
 </head>
 <body>
@@ -22,6 +22,7 @@
   <button class="fbtn" data-f="rsil">RSI&lt;30</button>
   <button class="fbtn" data-f="vol">爆量(&gt;1.5x)</button>
   <button class="fbtn" data-f="low90">近90低(&lt;25%)</button>
+  <button class="fbtn" data-f="nowarn" title="排除「追高」「擁擠」：歷史上這兩種情況被提到後多半跑輸大盤">⚠ 排除追高/擁擠</button>
   <select id="themeSel" hidden></select>
 </div>
 <div class="tblwrap">
@@ -42,9 +43,9 @@
 <script src="js/markdown.js"></script>
 <script src="js/macro.js?v=20261123"></script>
 <script src="js/concepts.js?v=20261202"></script>
-<script src="js/drawer.js?v=20261202"></script>
+<script src="js/drawer.js?v=20261203"></script>
 <script src="js/chain.js?v=20261202"></script>
-<script src="js/app.js?v=20261202b"></script>
+<script src="js/app.js?v=20261203"></script>
 <script src="js/router.js?v=20261116"></script>
 <script>boot();</script>
 </body>

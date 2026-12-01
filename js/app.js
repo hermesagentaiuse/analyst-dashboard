@@ -133,6 +133,7 @@ function enrich(code,s,st){
     channels_mentioning:k.channels_mentioning||null,
     beat5:k.beat_5d_pct!=null?k.beat_5d_pct:null,
     beat20:k.beat_20d_pct!=null?k.beat_20d_pct:null,
+    runup20:k.runup_20d_pct!=null?k.runup_20d_pct:null,
     ret90:k.ret_90d_pct!=null?k.ret_90d_pct:(s?s.chg_3mo_pct:null),
     mdd:k.max_dd_pct!=null?k.max_dd_pct:null,
     pos90:k.pos_in_range_pct!=null?k.pos_in_range_pct:(s?s.pos_52wk_pct:null),
@@ -168,6 +169,23 @@ function renderAll(){
   document.getElementById('rpttitle').textContent='🔎 90 天全域共識模式：合併五頻道近期所有提及個股';
   const rb=document.getElementById('rptbody'); rb.className='rbody pre';
   rb.className='rbody'; rb.innerHTML=evalHtml();
+}
+// —— 回測分組查詢：把個股「現在」的數值對到 signal_eval 的同一組（分組界線由 kline_stats.py 輸出 lo/hi）——
+const WARN_EXCESS=-3;  // 該組歷史 20 日平均落後 0050 超過 3 個百分點，才算警訊
+function evalGroup(kind,v){
+  if(v==null||!EVAL||!EVAL[kind])return null;
+  return EVAL[kind].find(g=>(g.lo==null||v>=g.lo)&&(g.hi==null||v<g.hi))||null;
+}
+function evalChannelBull(ch){return EVAL&&(EVAL.by_channel_bull||[]).find(g=>g.label===ch)||null;}
+function isWarnGroup(g){return !!g&&g.n20>=30&&g.excess20_avg!=null&&g.excess20_avg<=WARN_EXCESS;}
+function groupFact(g){return g?`歷史上「${g.label}」這組被提到後 20 日平均 ${g.excess20_avg>0?'+':''}${g.excess20_avg}%（相對 0050），${g.beat20_pct}% 跑贏，共 ${g.n20} 筆`:'';}
+function riskFlags(code,runup,mentions){
+  const out=[];
+  if(EVAL&&String(code)===EVAL.benchmark)return out;
+  const r=evalGroup('by_runup',runup), h=evalGroup('by_heat',mentions);
+  if(isWarnGroup(r)&&runup>0)out.push({name:'追高',g:r,tip:'近 20 日已漲 '+runup+'%；'+groupFact(r)});
+  if(isWarnGroup(h))out.push({name:'擁擠',g:h,tip:'90 天被提到 '+mentions+' 次；'+groupFact(h)});
+  return out;
 }
 // 🧪 訊號回測：提及之後，相對 0050 的表現（資料：signal_eval.json，由 kline_stats.py 產生）
 function evalHtml(){
@@ -211,6 +229,7 @@ function renderTable(rows){
     if(filters.has('rsil') && !(s.rsi14!=null&&s.rsi14<30)) return false;
     if(filters.has('vol') && !(s.vol5_vs_vol20>1.5)) return false;
     if(filters.has('low90') && !(s.pos90!=null&&s.pos90<25)) return false;
+    if(filters.has('nowarn') && riskFlags(s.code,s.runup20,s.mentions).length) return false;
     if(tset && !tset.has(String(s.code))) return false;
     return true;
   });
@@ -229,6 +248,7 @@ function renderTable(rows){
     if(s.rsi14!=null&&s.rsi14<30)tags+='<span class="tag t-cold">超賣</span>';
     if(s.above_ma20)tags+='<span class="tag t-ma">多頭</span>';else if(s.above_ma20===false)tags+='<span class="tag t-below">空頭</span>';
     if(s.vol5_vs_vol20>1.5)tags+='<span class="tag t-vol">爆量</span>';
+    for(const f of riskFlags(s.code,s.runup20,s.mentions))tags+=`<span class="tag t-warn" title="${esc(f.tip)}">⚠${f.name}</span>`;
     const ch=inChain(s.code);
     if(ch)tags+=`<span class="tag t-chain" title="產業鏈：${esc([...new Set(ch.map(e=>(Concepts.product(e.product)||{}).name||e.product))].join('、'))}">🧩</span>`;
     return `<tr data-code="${esc(s.code)}"><td>${esc(s.code)}</td><td style="text-align:left">${esc(s.name||'')}</td><td>${fmt(s.price)}</td>

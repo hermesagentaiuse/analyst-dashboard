@@ -89,3 +89,7 @@ a.chip{color:var(--tx);text-decoration:none;display:inline-block}
 .ev-h{margin:14px 0 2px;font-size:13px}.ev-d{font-size:11.5px;color:var(--mut);margin-bottom:4px}
 .ev-t td:nth-child(n+2),.ev-t th:nth-child(n+2){text-align:right}.ev-thin td{opacity:.55}
 .ev-note{margin-top:12px;font-size:11.5px;color:var(--mut);line-height:1.6}
+.t-warn{background:#3d2a10;color:#f0a03c}
+.ck td:first-child{width:22px;vertical-align:top}.ck .neu{font-size:11px;margin-top:2px}
+.ck-sum{font-size:11px;margin-left:6px;font-weight:normal}
+.ck-risk{margin-top:8px;font-size:12px;line-height:1.6}.ck-q{margin-top:6px;font-size:12px;line-height:1.6;padding:6px 8px;border:1px dashed var(--mut);border-radius:6px}

@@ -11,6 +11,36 @@ function stockName(code){
 }
 
 // 🎯 TP1~3 + 停損階梯一行
+// 🧭 進場前體檢：每一項都是「現在的狀況 → 過去 90 天同樣情況的結果」，不是買賣建議
+function checkupHtml(code,st){
+  if(!EVAL)return '';
+  const items=[], fx=v=>(v>0?'+':'')+v+'%';
+  const add=(warn,title,body)=>items.push({warn,title,body});
+  if(String(code)===EVAL.benchmark)return '';
+  const flagged=new Set(riskFlags(code,st.runup_20d_pct,st.mentions_90d).map(f=>f.g));
+  const r=evalGroup('by_runup',st.runup_20d_pct);
+  if(r)add(flagged.has(r),`近 20 日 ${fx(st.runup_20d_pct)}`,groupFact(r));
+  const h=evalGroup('by_heat',st.mentions_90d);
+  if(h)add(flagged.has(h),`90 天被提到 ${st.mentions_90d} 次`,groupFact(h));
+  const evs=(MENT&&MENT.events||[]).filter(e=>e.code===code&&(e.stance==='bull'||e.stance==='bear')).sort((a,b)=>b.date.localeCompare(a.date));
+  if(evs.length){
+    const e=evs[0], cb=e.stance==='bull'?evalChannelBull(e.channel_name):null;
+    add(isWarnGroup(cb),`最近明確表態：${e.date} ${e.channel_name} ${e.stance==='bull'?'看多':'看空'}`,
+      cb?`${e.channel_name} 喊多的紀錄：20 日平均 ${fx(cb.excess20_avg)}（相對 0050），${cb.beat20_pct}% 跑贏，共 ${cb.n20} 筆${cb.n20<30?'（樣本少）':''}`
+        :(e.stance==='bear'?'有人示警時，先確認他講的理由是否已經反映在股價上':''));
+  } else add(false,'90 天內沒有人明確喊多或喊空','只有順口提到；別把「被提到」當成推薦');
+  if(st.beat_20d_pct!=null)add(st.beat_20d_pct<40,`這檔自己被提到後：20 日平均 ${fx(st.excess_20d_avg)}`,`${st.beat_20d_pct}% 的提及之後跑贏 0050`);
+  const L=st.levels||{}, stop=(L.stop_ladder||[]).find(s=>!s.breached&&s.dist_pct!=null);
+  const warns=items.filter(i=>i.warn).length;
+  let h2=`<div class=sec><h4>🧭 進場前體檢 <span class="ck-sum ${warns?'dn':'up'}">${warns?warns+' 個警訊':'沒有明顯警訊'}</span></h4><table class="chk ck">`;
+  for(const i of items)h2+=`<tr><td>${i.warn?'⚠️':'✅'}</td><td><b>${esc(i.title)}</b>${i.body?`<div class=neu>${esc(i.body)}</div>`:''}</td></tr>`;
+  h2+='</table>';
+  if(stop){const d=Math.abs(stop.dist_pct), cap=d>0?Math.min(100,Math.round(1/d*1000)/10):null;
+    h2+=`<div class=ck-risk>🛑 風險試算：若跌到停損 ${lv(stop.price)}（距今 ${d}%）會虧 ${d}%。若你規定單筆最多賠總資金 1%，這檔部位上限約 1% ÷ ${d}% ≈ <b>${cap}%</b> 的資金。</div>`;}
+  h2+=`<div class=ck-q><b>買之前先寫下來：</b>① 我自己的理由（不是「某某說」）② 跌到哪裡認錯出場 ③ 打算抱多久、什麼情況賣 ④ 這筆佔總資金幾 %</div>
+  <div class=foot style="text-align:left">依最近約 90 天的回測整理；警訊＝歷史上同樣情況多半跑輸大盤，不代表這次一定跌，也不是買賣建議。</div></div>`;
+  return h2;
+}
 function tpLadderLine(L){
   return `🎯 TP1 ${lv(L.tp1&&L.tp1.price)}｜TP2 ${lv(L.tp2&&L.tp2.price)}｜TP3 ${lv(L.tp3&&L.tp3.price)}<br>🛑 停損階梯：${ladderHtml(L)}`;
 }
@@ -135,6 +165,7 @@ function openDrawer(code){
     html+=`<div class=sec><h4>🎯 停利／停損（機械化技術規則）</h4><div class=foot style="text-align:left">${tpLadderLine(L)}</div>${anchorsHtml(L)}`;
     html+=`<div class=foot style="text-align:left;margin-top:4px">以 90 日 K 線機械化計算（前高/量度目標/ATR/斐波/整數關卡），非預測；資料缺失顯示 —</div></div>`;
   }
+  html+=checkupHtml(code,st);
   html+=chainSecHtml();
   html+=fundHtml(f,'尚未生成此檔基本面檢查（首次排程後自動補齊）');
   html+=timelineHtml(code,25,'🗓 90天提及時間軸');
