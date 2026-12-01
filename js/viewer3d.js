@@ -267,7 +267,7 @@ export class Viewer{
       const F=this.focusInfo; if(!F){this.infoEl.innerHTML='';this.infoEl.classList.remove('on');return;}
       const n=this.blocks.length;
       this.infoEl.innerHTML=`<div class="v3i-t">🔍 正在拆解</div><b>${esc(F.node.name)}</b>${F.node.qty_label?` <span class="qty">${esc(F.node.qty_label)}</span>`:''}`+
-        `${F.note?`<div class="v3i-d">${esc(F.note)}</div>`:''}<div class="v3i-h">拆成 ${n} 個部分・點左右的標籤（或模型上的零件）往下一層拆；滑過看說明</div>`;
+        `${F.note?`<div class="v3i-d">${esc(F.note)}</div>`:''}<div class="v3i-h">${this.target?`已拆成 ${n} 個部分・點標籤或零件進入下一層；滑過看說明`:`由 ${n} 個部分組成・👆 點一下模型或標籤拆開`}</div>`;
       this.infoEl.classList.add('on');return;}
     const note=(b.it.detail&&b.it.detail.note)||b.node.desc||'';
     const kids=(b.node.children||[]).length;
@@ -424,6 +424,7 @@ export class Viewer{
     this.dirty=true;
   }
   setExploded(on){
+    if(this.target!==(on?1:0)&&this.focusInfo){this.target=on?1:0;this._info();}
     const to=on?1:0; if(to===this.target&&!this.anim&&this.t===to)return;
     this.target=to; this.anim={from:this.t,to,start:performance.now(),dur:750};
     this.dirty=true;

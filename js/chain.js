@@ -91,7 +91,7 @@ function renderProduct(pid,nodeCode){
   if(view==='3d'){
     const F=v3Focus(p,info);
     h+=`<div class="clay3"><div class="v3wrap">${v3BarHtml(p,F,info)}<div id="v3slot" class="v3stage"><div class="v3msg">載入 3D 引擎…</div></div>
-      <div class="v3hint">拖曳旋轉・滾輪／雙指縮放・右鍵拖曳平移｜點標籤或模型上的零件＝直接拆開那一層・滑過看說明・「⬅ 上一層」返回</div></div>
+      <div class="v3hint">拖曳旋轉・滾輪／雙指縮放・右鍵拖曳平移｜每層先顯示組合好的樣子，點一下模型或標籤＝拆開；拆開後點模組＝進入下一層・滑過看說明・「⬅ 上一層」返回</div></div>
       <div class="cpanel" id="cpanel">${panelHtml(info)}</div></div>`;
     if(V3.inst&&V3.stage){keep=V3.stage;keep.remove();} // 保留 WebGL 畫布，換頁面其餘部分
   }else{
@@ -282,7 +282,7 @@ function renderTheme(tid){
 }
 
 // —— 🧊 3D 拆解圖（viewer3d.js 以 ES module 延遲載入；WebGL 不可用時退回樹狀）——
-const V3_VER='20261201d'; // 改 viewer3d.js 時更新，避開瀏覽器模組快取
+const V3_VER='20261201f'; // 改 viewer3d.js 時更新，避開瀏覽器模組快取
 const V3={inst:null,stage:null,modP:null,tok:0,pid:null,focus:null,exploded:false,nextStart:null,gl:null,failed:false,why:''};
 function webglOK(){
   if(V3.gl!=null)return V3.gl;
@@ -325,12 +325,13 @@ function v3BarHtml(p,F,S){
     <button id="v3in" ${canEnter?'':'disabled'} title="${canEnter?'拆開「'+esc(S.node.name)+'」':'先點選一個可再拆的模組'}">⤵ 進入${canEnter?'「'+esc(S.node.name)+'」':''}</button>
     <button id="v3fit" title="重設視角">⟲</button></div></div>`;
 }
-function v3Enter(p,code){V3.focus=code;V3.exploded=true;V3.nextStart=0;v3Go(p,code);}
+function v3Enter(p,code){V3.focus=code;V3.exploded=false;V3.nextStart=0;v3Go(p,code);}
+function v3SetEx(on){V3.exploded=on;const ex=chainEl().querySelector('#v3ex');if(ex){ex.classList.toggle('on',on);ex.textContent=on?'🧲 組合':'💥 拆解';}if(V3.inst)V3.inst.setExploded(on);}
 function v3BindBar(p,S){
   const el=chainEl(), F=Concepts.nodes.get(p.id+'|'+V3.focus);
-  el.querySelectorAll('[data-v3focus]').forEach(a=>a.onclick=e=>{e.preventDefault();V3.focus=a.dataset.v3focus;V3.exploded=true;V3.nextStart=1;v3Go(p,a.dataset.v3focus);});
-  const up=el.querySelector('#v3up'); if(up)up.onclick=()=>{if(!F||!F.parent)return;V3.focus=F.parent.code;V3.exploded=true;V3.nextStart=1;v3Go(p,F.node.code);};
-  const ex=el.querySelector('#v3ex'); if(ex)ex.onclick=()=>{V3.exploded=!V3.exploded;ex.classList.toggle('on',V3.exploded);ex.textContent=V3.exploded?'🧲 組合':'💥 拆解';if(V3.inst)V3.inst.setExploded(V3.exploded);};
+  el.querySelectorAll('[data-v3focus]').forEach(a=>a.onclick=e=>{e.preventDefault();V3.focus=a.dataset.v3focus;V3.exploded=false;V3.nextStart=0;v3Go(p,a.dataset.v3focus);});
+  const up=el.querySelector('#v3up'); if(up)up.onclick=()=>{if(!F||!F.parent)return;V3.focus=F.parent.code;V3.exploded=false;V3.nextStart=0;v3Go(p,F.node.code);};
+  const ex=el.querySelector('#v3ex'); if(ex)ex.onclick=()=>v3SetEx(!V3.exploded);
   const inb=el.querySelector('#v3in'); if(inb)inb.onclick=()=>{if(S.node.children.length)v3Enter(p,S.node.code);};
   const fit=el.querySelector('#v3fit'); if(fit)fit.onclick=()=>{if(V3.inst)V3.inst.fit();};
 }
@@ -338,7 +339,8 @@ function v3Pick(code){
   const p=Concepts.product(V3.pid); if(!p)return;
   const sel=decodeURIComponent((location.hash.split('/')[3])||'')||p.root.code;
   const info=Concepts.nodes.get(p.id+'|'+code); if(!info)return;
-  if(code!==V3.focus&&info.node.children.length)v3Enter(p,code); // 點一下＝拆開這個模組
+  if(!V3.exploded){v3SetEx(true);return;}                       // 組合狀態：第一下＝拆開這一層
+  if(code!==V3.focus&&info.node.children.length)v3Enter(p,code); // 拆開後點模組＝進入下一層
   else if(code!==sel)v3Go(p,code);
 }
 function v3LabelHtml(n){
@@ -370,8 +372,7 @@ async function v3Mount(p,S,keep){
   let startT;
   if(V3.inst.key!==key){
     if(V3.nextStart!=null)startT=V3.nextStart;
-    else if(F.depth>1){V3.exploded=true;startT=0;}   // 點進子模組：組合→自動拆開
-    else startT=V3.exploded?1:0;                      // 產品最上層：預設組合好的實物樣子
+    else startT=V3.exploded?1:0;   // 每一層預設顯示組合好的實物樣子
   }
   V3.nextStart=null;
   const ex=chainEl().querySelector('#v3ex'); if(ex){ex.classList.toggle('on',V3.exploded);ex.textContent=V3.exploded?'🧲 組合':'💥 拆解';}
