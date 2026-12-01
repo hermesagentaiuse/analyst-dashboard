@@ -370,7 +370,8 @@ async function v3Mount(p,S,keep){
   let startT;
   if(V3.inst.key!==key){
     if(V3.nextStart!=null)startT=V3.nextStart;
-    else{V3.exploded=true;startT=0;}   // 每一層打開時：組合→自動拆開，模組從實物位置拉出來
+    else if(F.depth>1){V3.exploded=true;startT=0;}   // 點進子模組：組合→自動拆開
+    else startT=V3.exploded?1:0;                      // 產品最上層：預設組合好的實物樣子
   }
   V3.nextStart=null;
   const ex=chainEl().querySelector('#v3ex'); if(ex){ex.classList.toggle('on',V3.exploded);ex.textContent=V3.exploded?'🧲 組合':'💥 拆解';}
