@@ -183,7 +183,8 @@ function riskFlags(code,runup,mentions){
   const out=[];
   if(EVAL&&String(code)===EVAL.benchmark)return out;
   const r=evalGroup('by_runup',runup), h=evalGroup('by_heat',mentions);
-  if(isWarnGroup(r)&&runup>0)out.push({name:'追高',g:r,tip:'近 20 日已漲 '+runup+'%；'+groupFact(r)});
+  if(isWarnGroup(r)){const dn=r.hi!=null&&r.hi<=0;
+    out.push({name:dn?'接刀':'追高',g:r,tip:'近 20 日已'+(dn?'跌 ':'漲 ')+Math.abs(runup)+'%；'+groupFact(r)});}
   if(isWarnGroup(h))out.push({name:'擁擠',g:h,tip:'90 天被提到 '+mentions+' 次；'+groupFact(h)});
   return out;
 }
@@ -205,7 +206,7 @@ function evalHtml(){
   ${tbl('依講者立場','「只是提到」不是預測；真正要檢驗的是「看多」那一列。「看空」要反過來讀：跑輸大盤＝講對了（但 AI 常把「報導某股跌停」誤判成看空，這列雜訊較多）。',EVAL.by_stance)}
   ${tbl('依頻道（只算看多的提及）','同樣喊多，不同人的準度差很多；樣本少於 30 筆的別當真。',EVAL.by_channel_bull)}
   ${tbl('依頻道（全部提及）','',EVAL.by_channel)}
-  ${tbl('依提及前 20 日漲幅','檢查是不是在追高：已經大漲才被提到的，事後通常最差。',EVAL.by_runup)}
+  ${tbl('依提及前 20 日漲幅','看兩端：已經大漲（追高）或已經大跌（接刀）之後才被提到的，事後是不是比較差。',EVAL.by_runup)}
   ${tbl('依熱門程度（90 天被提及次數）','大家都在講的股票，往往已經反映完了。',EVAL.by_heat)}
   <div class=ev-note>怎麼讀：超額＝個股報酬 − 0050 同期報酬。只涵蓋最近約 90 天、單一段行情，換成多頭可能不同；立場由本機 AI 判讀逐字稿，會有誤判。這是對資訊來源的體檢，不是買賣建議。</div>`;
 }
