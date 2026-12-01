@@ -1,0 +1,229 @@
+{
+ "generated_at": "2026-12-01T16:41:47.611892+00:00",
+ "benchmark": "0050",
+ "entry": "提及隔一個交易日收盤進場（避免用到節目當下還不知道的價格）",
+ "period": {
+  "start": "2026-09-03",
+  "end": "2026-12-01"
+ },
+ "bench_ret_pct": -7.82,
+ "labeled": 360,
+ "all": {
+  "n": 2191,
+  "n5": 1955,
+  "n20": 1477,
+  "excess5_avg": -2.15,
+  "beat5_pct": 36.0,
+  "excess20_avg": -5.21,
+  "excess20_med": -4.29,
+  "beat20_pct": 36.0
+ },
+ "by_stance": [
+  {
+   "label": "看多",
+   "n": 172,
+   "n5": 172,
+   "n20": 144,
+   "excess5_avg": -0.62,
+   "beat5_pct": 37.0,
+   "excess20_avg": -6.98,
+   "excess20_med": -8.03,
+   "beat20_pct": 19.0
+  },
+  {
+   "label": "看空",
+   "n": 39,
+   "n5": 39,
+   "n20": 33,
+   "excess5_avg": -3.89,
+   "beat5_pct": 21.0,
+   "excess20_avg": -10.25,
+   "excess20_med": -11.89,
+   "beat20_pct": 9.0
+  },
+  {
+   "label": "只是提到",
+   "n": 149,
+   "n5": 149,
+   "n20": 140,
+   "excess5_avg": -2.66,
+   "beat5_pct": 29.0,
+   "excess20_avg": -7.18,
+   "excess20_med": -7.19,
+   "beat20_pct": 24.0
+  },
+  {
+   "label": "尚未標記",
+   "n": 1831,
+   "n5": 1595,
+   "n20": 1160,
+   "excess5_avg": -2.22,
+   "beat5_pct": 37.0,
+   "excess20_avg": -4.61,
+   "excess20_med": -3.16,
+   "beat20_pct": 40.0
+  }
+ ],
+ "by_channel_bull": [
+  {
+   "label": "何基鼎",
+   "n": 172,
+   "n5": 172,
+   "n20": 144,
+   "excess5_avg": -0.62,
+   "beat5_pct": 37.0,
+   "excess20_avg": -6.98,
+   "excess20_med": -8.03,
+   "beat20_pct": 19.0
+  }
+ ],
+ "by_channel": [
+  {
+   "label": "鐘崑禎",
+   "n": 957,
+   "n5": 847,
+   "n20": 569,
+   "excess5_avg": -3.51,
+   "beat5_pct": 30.0,
+   "excess20_avg": -10.04,
+   "excess20_med": -10.73,
+   "beat20_pct": 21.0
+  },
+  {
+   "label": "郭哲榮",
+   "n": 649,
+   "n5": 611,
+   "n20": 548,
+   "excess5_avg": -0.76,
+   "beat5_pct": 46.0,
+   "excess20_avg": 1.27,
+   "excess20_med": 4.1,
+   "beat20_pct": 61.0
+  },
+  {
+   "label": "何基鼎",
+   "n": 463,
+   "n5": 404,
+   "n20": 317,
+   "excess5_avg": -1.86,
+   "beat5_pct": 32.0,
+   "excess20_avg": -7.41,
+   "excess20_med": -8.18,
+   "beat20_pct": 20.0
+  },
+  {
+   "label": "張震",
+   "n": 120,
+   "n5": 91,
+   "n20": 43,
+   "excess5_avg": 0.06,
+   "beat5_pct": 42.0,
+   "excess20_avg": -7.83,
+   "excess20_med": -9.14,
+   "beat20_pct": 33.0
+  },
+  {
+   "label": "Gooaye 股癌",
+   "n": 2,
+   "n5": 2,
+   "n20": 0,
+   "excess5_avg": -4.91,
+   "beat5_pct": 0.0,
+   "excess20_avg": null,
+   "excess20_med": null,
+   "beat20_pct": null
+  }
+ ],
+ "by_runup": [
+  {
+   "label": "先跌 >10%",
+   "n": 537,
+   "n5": 387,
+   "n20": 79,
+   "excess5_avg": -1.34,
+   "beat5_pct": 37.0,
+   "excess20_avg": -7.16,
+   "excess20_med": -8.81,
+   "beat20_pct": 24.0
+  },
+  {
+   "label": "先跌 0–10%",
+   "n": 659,
+   "n5": 619,
+   "n20": 502,
+   "excess5_avg": -1.47,
+   "beat5_pct": 41.0,
+   "excess20_avg": -0.33,
+   "excess20_med": 1.3,
+   "beat20_pct": 52.0
+  },
+  {
+   "label": "先漲 0–10%",
+   "n": 562,
+   "n5": 553,
+   "n20": 515,
+   "excess5_avg": -1.28,
+   "beat5_pct": 40.0,
+   "excess20_avg": -3.94,
+   "excess20_med": -1.07,
+   "beat20_pct": 37.0
+  },
+  {
+   "label": "先漲 10–25%",
+   "n": 284,
+   "n5": 279,
+   "n20": 265,
+   "excess5_avg": -6.02,
+   "beat5_pct": 22.0,
+   "excess20_avg": -13.07,
+   "excess20_med": -14.09,
+   "beat20_pct": 15.0
+  },
+  {
+   "label": "先漲 >25%",
+   "n": 117,
+   "n5": 117,
+   "n20": 116,
+   "excess5_avg": -3.27,
+   "beat5_pct": 20.0,
+   "excess20_avg": -12.71,
+   "excess20_med": -15.41,
+   "beat20_pct": 13.0
+  }
+ ],
+ "by_heat": [
+  {
+   "label": "冷門（≤3 次）",
+   "n": 450,
+   "n5": 430,
+   "n20": 403,
+   "excess5_avg": 0.74,
+   "beat5_pct": 58.0,
+   "excess20_avg": 5.89,
+   "excess20_med": 7.0,
+   "beat20_pct": 74.0
+  },
+  {
+   "label": "普通（4–14 次）",
+   "n": 262,
+   "n5": 232,
+   "n20": 180,
+   "excess5_avg": -2.99,
+   "beat5_pct": 31.0,
+   "excess20_avg": -7.42,
+   "excess20_med": -6.37,
+   "beat20_pct": 30.0
+  },
+  {
+   "label": "熱門（≥15 次）",
+   "n": 1479,
+   "n5": 1293,
+   "n20": 894,
+   "excess5_avg": -2.95,
+   "beat5_pct": 29.0,
+   "excess20_avg": -9.77,
+   "excess20_med": -9.81,
+   "beat20_pct": 20.0
+  }
+ ]
+}
