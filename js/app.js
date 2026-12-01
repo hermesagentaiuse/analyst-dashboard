@@ -25,8 +25,8 @@ async function boot(){
   // 背景載入產業鏈資料，用來在主表加 🧩 徽章與題材篩選（不阻塞首屏）
   setTimeout(()=>Concepts.load().then(d=>{if(d){setupThemeFilter();if(cur&&cur!=='chain')renderTable();}}),300);
 }
-function lanLink(txt,style){
-  return `<a href="${LAN_URL}" target=_blank style="${style||''}">${txt}</a><span class="lan-note" title="此連結指向區網位址，只有在家用網路內才能開啟">（僅限區網）</span>`;
+function lanLink(txt,style,path){
+  return `<a href="${LAN_URL}${path||''}" target=_blank style="${style||''}">${txt}</a><span class="lan-note" title="此連結指向區網位址，只有在家用網路內才能開啟">（僅限區網）</span>`;
 }
 function defaultTab(){return PF?'pf':'all';}
 function highlightChip(id){

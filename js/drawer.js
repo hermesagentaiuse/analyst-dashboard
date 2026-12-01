@@ -37,7 +37,7 @@ function checkupHtml(code,st){
   h2+='</table>';
   if(stop){const d=Math.abs(stop.dist_pct), cap=d>0?Math.min(100,Math.round(1/d*1000)/10):null;
     h2+=`<div class=ck-risk>🛑 風險試算：若跌到停損 ${lv(stop.price)}（距今 ${d}%）會虧 ${d}%。若你規定單筆最多賠總資金 1%，這檔部位上限約 1% ÷ ${d}% ≈ <b>${cap}%</b> 的資金。</div>`;}
-  h2+=`<div class=ck-q><b>買之前先寫下來：</b>① 我自己的理由（不是「某某說」）② 跌到哪裡認錯出場 ③ 打算抱多久、什麼情況賣 ④ 這筆佔總資金幾 %</div>
+  h2+=`<div class=ck-q><b>買之前先寫下來：</b>① 我自己的理由（不是「某某說」）② 跌到哪裡認錯出場 ③ 打算抱多久、什麼情況賣 ④ 這筆佔總資金幾 %<div style="margin-top:4px">${lanLink('📝 寫進我的預測日記','', 'journal?code='+encodeURIComponent(code))}</div></div>
   <div class=foot style="text-align:left">依最近約 90 天的回測整理；警訊＝歷史上同樣情況多半跑輸大盤，不代表這次一定跌，也不是買賣建議。</div></div>`;
   return h2;
 }
