@@ -184,7 +184,7 @@ function evalHtml(){
   <h3 class=ev-title>🧪 訊號回測：被提到之後，真的跑贏大盤嗎？</h3>
   <div class=ev-sum>期間 ${esc(p.start||'—')} ～ ${esc(p.end||'—')}｜0050 同期 <b class=${EVAL.bench_ret_pct>0?'up':'dn'}>${sg(EVAL.bench_ret_pct)}</b>｜${esc(EVAL.entry||'')}｜共 ${a.n} 筆提及，已標立場 ${EVAL.labeled} 筆<br>
   全部提及 20 日後平均 <b class=${a.excess20_avg>0?'up':'dn'}>${sg(a.excess20_avg)}</b>（相對 0050），跑贏大盤 <b>${a.beat20_pct}%</b>。<b>超過 50% 才代表比隨便買大盤好。</b></div>
-  ${tbl('依講者立場','「只是提到」不是預測；真正要檢驗的是「看多」那一列。',EVAL.by_stance)}
+  ${tbl('依講者立場','「只是提到」不是預測；真正要檢驗的是「看多」那一列。「看空」要反過來讀：跑輸大盤＝講對了（但 AI 常把「報導某股跌停」誤判成看空，這列雜訊較多）。',EVAL.by_stance)}
   ${tbl('依頻道（只算看多的提及）','同樣喊多，不同人的準度差很多；樣本少於 30 筆的別當真。',EVAL.by_channel_bull)}
   ${tbl('依頻道（全部提及）','',EVAL.by_channel)}
   ${tbl('依提及前 20 日漲幅','檢查是不是在追高：已經大漲才被提到的，事後通常最差。',EVAL.by_runup)}
