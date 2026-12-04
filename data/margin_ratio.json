@@ -1,17 +1,17 @@
 {
  "date": "2026-12-03",
- "non_etf_ratio": 181.5,
- "margin_collateral_億": 9996.7,
- "margin_zhang": 10466360,
- "etf_ratio": 180.6,
- "method_b_non_etf": 172.9,
+ "non_etf_ratio": 181.4,
+ "margin_collateral_億": 9916.6,
+ "margin_zhang": 10475443,
+ "etf_ratio": 180.5,
+ "method_b_non_etf": 171.5,
  "official_loan_仟元": 437891916,
  "collateral_breakdown": {
-  "total": 9996.7,
+  "total": 9916.6,
   "twse_common": 7145.2,
   "twse_etf": 541.8,
-  "tpex_common": 2294.2,
-  "tpex_etf": 15.5
+  "tpex_common": 2214.4,
+  "tpex_etf": 15.3
  },
  "published": {
   "date": "2026-12-03",
@@ -203,7 +203,7 @@
    "blave": 175.551
   }
  ],
- "fetched_at": "2026-12-04T05:44:16",
+ "fetched_at": "2026-12-04T12:51:20",
  "level": "🔴 過熱",
  "source": "TWSE legacy TOTAL 官方融資金額 + TPEx OpenAPI（2026-10-20 修正版：分母=實際借款，ETF=代號格式，含上櫃）"
 }
