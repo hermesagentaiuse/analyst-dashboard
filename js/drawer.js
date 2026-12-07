@@ -55,12 +55,13 @@ function anchorsHtml(L){
   return h+'</table></div>';
 }
 // 🔍 8 項基本面檢查
-function fundHtml(f,missingMsg){
+function fundHtml(f,missingMsg,code){
   let html=`<div class=sec><h4>🔍 8 項基本面檢查</h4><table class=chk>`;
   if(f&&f.items){
     for(const k of FUND_ORDER){
       const it=f.items[k]||{verdict:'未檢查'};
-      const v=it.verdict||'—';
+      const vb=k==='7_估值'?valVerdict(valOf(code||f.code)):null;
+      const v=vb?vb.txt:(k==='7_估值'&&it.pe!=null?'未比較':(it.verdict||'—'));
       let cc='v-na';
       if(/改善|正常|成長✓|乾淨|連續買超|偏低✓|合理|重資本/.test(v))cc='v-ok';
       if(/偏高⚠|注意|停滯|無連續|偏多|僅单季/.test(v))cc='v-warn';
@@ -71,11 +72,47 @@ function fundHtml(f,missingMsg){
       if(it.pct!=null)extra=`${it.label||''} ${it.pct}%`;
       if(it.pe!=null)extra=`PE ${it.pe??'—'} / PB ${it.pb??'—'} / 殖利率 ${it.div_yield??'—'}%`;
       if(it.streak_days!=null)extra=`連續 ${it.streak_days} 日`;
-      html+=`<tr><td>${k.replace(/^\d+_|✕_/,'')}</td><td><span class="${cc}">${v}</span> <span class=neu>${extra}</span><br><span class=neu style="font-size:10px">${it.how||''}</span></td></tr>`;
+      if(vb)cc=vb.cc;
+      html+=`<tr><td>${k.replace(/^\d+_|✕_/,'')}</td><td><span class="${cc}">${v}</span> <span class=neu>${extra}</span><br><span class=neu style="font-size:10px">${k==='7_估值'?'依產業類型選指標，跟自己 5 年歷史比（見上方估值位置）':(it.how||'')}</span></td></tr>`;
     }
     html+=`</table><div class=foot style="text-align:left">檢查時間：${f.checked_at||'—'}　（財報採最新已公告季；資料未取得時如實標示，不推估）</div>`;
   } else html+=`<tr><td colspan=2 class=neu>${missingMsg}</td></tr></table>`;
   return html+`</div>`;
+}
+// 🧮 估值位置：產業類型決定主指標（valuation_band.py），只跟自己過去 5 年比
+const VAL_NAME={pe:'P/E',pb:'P/B',dy:'殖利率'};
+function valOf(code){return VAL&&VAL.stocks&&VAL.stocks[code]||null;}
+function valVerdict(v){
+  if(!v)return null;
+  const b=v[v.primary];
+  if(!v.zone)return {txt:`${VAL_NAME[v.primary]} 歷史不足`,cc:'v-na'};
+  return {txt:`${VAL_NAME[v.primary]} ${v.zone}`,cc:v.zone==='便宜端'?'v-ok':v.zone==='昂貴端'?'v-warn':'v-na',
+    extra:`${VAL_NAME[v.primary]} ${b.cur}${v.primary==='dy'?'%':''}，5 年第 ${b.pct} 百分位`};
+}
+function valBar(k,b){
+  const u=k==='dy'?'%':'';
+  if(b.pct==null)return `<div class=neu>${VAL_NAME[k]} ${b.cur??'—'}${b.cur!=null?u:''}（歷史 ${b.n} 個月，不足 24 個月不比較）</div>`;
+  const pos=x=>Math.max(0,Math.min(100,(x-b.min)/((b.max-b.min)||1)*100));
+  return `<div style="margin:6px 0 2px"><b>${VAL_NAME[k]} ${b.cur}${u}</b> <span class=neu>· 5 年第 ${b.pct} 百分位${k==='dy'?'（殖利率越高＝股價越便宜）':''}</span></div>
+  <div style="position:relative;height:10px;border-radius:5px;background:#30363d">
+    <div style="position:absolute;left:${pos(b.p20)}%;width:${pos(b.p80)-pos(b.p20)}%;top:0;bottom:0;background:#484f58;border-radius:5px"></div>
+    <div style="position:absolute;left:calc(${pos(b.med)}% - 1px);width:2px;top:0;bottom:0;background:#8b949e"></div>
+    <div title="現在" style="position:absolute;left:calc(${pos(b.cur)}% - 5px);top:-2px;width:10px;height:14px;border-radius:3px;background:#d29922"></div>
+  </div>
+  <div class=neu style="display:flex;justify-content:space-between;font-size:10px"><span>低 ${b.min}${u}</span><span>中位 ${b.med}${u}</span><span>高 ${b.max}${u}</span></div>`;
+}
+function valHtml(code){
+  const v=valOf(code); if(!v)return '';
+  const c=VAL.cats[v.cat]||{}, vv=valVerdict(v);
+  let h=`<div class=sec><h4>🧮 估值位置 <span class=neu>（這類看 ${VAL_NAME[v.primary]}）</span> <span class="${vv.cc}">${esc(vv.txt)}</span></h4>`;
+  h+=`<div><b>${esc(c.label||v.cat)}</b> <span class=neu>· ${esc(v.ind_name||'產業別未知')}・${esc(v.cat_src)}</span></div><div class=neu style="font-size:11px">${esc(c.why||'')}</div>`;
+  if(v.metric_note)h+=`<div class=ck-risk style="margin-top:4px">⚠ ${esc(v.metric_note)}</div>`;
+  h+=valBar(v.primary,v[v.primary]);
+  if(v.also)h+=`<div class=neu style="margin-top:6px;font-size:11px">接單型同時看 ${VAL_NAME[v.also]}${v.also==='pb'?'（月營收 YoY 連續轉負、訂單轉弱時，市場會改用它評價）':'（接單旺、獲利穩定時，市場用它評價）'}：</div>`+valBar(v.also,v[v.also]);
+  const rest=['pe','pb','dy'].filter(k=>k!==v.primary&&k!==v.also).map(k=>{const b=v[k];return `${VAL_NAME[k]} ${b.cur??'—'}${b.cur!=null&&k==='dy'?'%':''}${b.pct!=null?`（第 ${b.pct} 百分位）`:''}`;});
+  h+=`<div class=neu style="margin-top:6px;font-size:11px">其他：${rest.join('　')}${v.loss_months?`　｜　過去 5 年有 ${v.loss_months} 個月底是虧損（P/E 空白）`:''}</div>`;
+  h+=`<div class=foot style="text-align:left">資料：證交所／櫃買中心每月底 P/E、P/B、殖利率（${esc(VAL.months[0]||'')}～${esc(VAL.as_of||'')}）。只說明「跟它自己過去比」貴或便宜；估值是 6–24 個月的安全邊際參考，不是短線進出訊號，也不是買賣建議。</div></div>`;
+  return h;
 }
 // 🗓 提及時間軸（立場由 stance_label.py 以本機 AI 判讀）
 const STANCE_TAG={bull:['看多','t-bull'],bear:['看空','t-bear'],neutral:['只是提到','t-neu']};
@@ -166,8 +203,9 @@ function openDrawer(code){
     html+=`<div class=foot style="text-align:left;margin-top:4px">以 90 日 K 線機械化計算（前高/量度目標/ATR/斐波/整數關卡），非預測；資料缺失顯示 —</div></div>`;
   }
   html+=checkupHtml(code,st);
+  html+=valHtml(code);
   html+=chainSecHtml();
-  html+=fundHtml(f,'尚未生成此檔基本面檢查（首次排程後自動補齊）');
+  html+=fundHtml(f,'尚未生成此檔基本面檢查（首次排程後自動補齊）',code);
   html+=timelineHtml(code,25,'🗓 90天提及時間軸');
   html+=flowSecHtml(code);
   showDrawer(html,code);
@@ -184,8 +222,9 @@ function openPfDrawer(code){
   html+=`</div>`;
   if(L.signals&&L.signals.length)html+=`<div style="margin-top:6px">${L.signals.map(x=>`<span class="tag t-ma">${x}</span>`).join(' ')}</div>`;
   html+=`<div class=foot style="text-align:left;margin-top:6px">${tpLadderLine(L)}</div>${anchorsHtml(L)}</div>`;
+  html+=valHtml(code);
   html+=chainSecHtml();
-  html+=fundHtml(f,'尚未生成此檔基本面檢查');
+  html+=fundHtml(f,'尚未生成此檔基本面檢查',code);
   html+=timelineHtml(code,15,'🗓 90天分析師提及時間軸');
   if(r.peers)html+=`<div class=sec><h4>🔄 同業比較（資金輪動）</h4><pre style="font-size:11px;white-space:pre-wrap">${esc(r.peers)}</pre></div>`;
   html+=flowSecHtml(code);
