@@ -86,6 +86,7 @@ function valVerdict(v){
   if(!v)return null;
   const b=v[v.primary];
   if(!v.zone)return {txt:`${VAL_NAME[v.primary]} 歷史不足`,cc:'v-na'};
+  if(v.peak)return {txt:`${VAL_NAME[v.primary]} ${v.zone}・獲利高峰⚠`,cc:'v-warn'};
   return {txt:`${VAL_NAME[v.primary]} ${v.zone}`,cc:v.zone==='便宜端'?'v-ok':v.zone==='昂貴端'?'v-warn':'v-na',
     extra:`${VAL_NAME[v.primary]} ${b.cur}${v.primary==='dy'?'%':''}，5 年第 ${b.pct} 百分位`};
 }
@@ -101,17 +102,29 @@ function valBar(k,b){
   </div>
   <div class=neu style="display:flex;justify-content:space-between;font-size:10px"><span>低 ${b.min}${u}</span><span>中位 ${b.med}${u}</span><span>高 ${b.max}${u}</span></div>`;
 }
+const READ_ICON={warn:'⚠️',ok:'✅',info:'ℹ️'};
+function valEvalHtml(v){
+  const E=VAL.eval, by=E&&E.by&&E.by[v.cat]; if(!by)return '';
+  const fx=x=>(x>0?'+':'')+x+'%';
+  const cell=z=>{const g=by[z]&&by[z]['12'];if(!g)return `${z} —`;
+    const t=`${z} ${fx(g.ex)}（${g.win}% 跑贏，n=${g.n}）`;return z===v.zone?`<b>${t}</b>`:t;};
+  return `<div class=ck-q style="margin-top:6px"><b>📊 這類股票的歷史驗證</b>：上市股 ${esc(E.from)}～${esc(E.to)} 每月底，按當時主指標在自己過去的位置分組，之後 12 個月報酬減同月中位數股票：<br>${['便宜端','中間','昂貴端'].map(cell).join('　・　')}<div class=neu style="font-size:10px;margin-top:2px">只有約 2.5 年、正值 AI 多頭，不含股利、持有期重疊；樣本少或期間單一時別過度解讀。</div></div>`;
+}
 function valHtml(code){
   const v=valOf(code); if(!v)return '';
   const c=VAL.cats[v.cat]||{}, vv=valVerdict(v);
   let h=`<div class=sec><h4>🧮 估值位置 <span class=neu>（這類看 ${VAL_NAME[v.primary]}）</span> <span class="${vv.cc}">${esc(vv.txt)}</span></h4>`;
   h+=`<div><b>${esc(c.label||v.cat)}</b> <span class=neu>· ${esc(v.ind_name||'產業別未知')}・${esc(v.cat_src)}</span></div><div class=neu style="font-size:11px">${esc(c.why||'')}</div>`;
+  if(v.read&&v.read.length)h+=`<div style="margin:6px 0">${v.read.map(r=>`<div>${READ_ICON[r[0]]||''} ${esc(r[1])}</div>`).join('')}</div>`;
   if(v.metric_note)h+=`<div class=ck-risk style="margin-top:4px">⚠ ${esc(v.metric_note)}</div>`;
+  if(v.stale)h+=`<div class=neu style="margin-top:4px;font-size:11px">🔧 已排除股票分割／減資造成的失真點${v.stale.gap?`（${esc(v.stale.gap)} 價格缺口）`:''}：${v.stale.pepb.length?`P/E·P/B ${esc(v.stale.pepb.join('、'))}`:''}${v.stale.dy.length?`　殖利率 ${esc(v.stale.dy.join('、'))}`:''}<br>交易所要等下一份財報（每股淨值、EPS）和下次配息（每股股利）才按新股數重算，這段期間的比率會差好幾倍。</div>`;
   h+=valBar(v.primary,v[v.primary]);
   if(v.also)h+=`<div class=neu style="margin-top:6px;font-size:11px">接單型同時看 ${VAL_NAME[v.also]}${v.also==='pb'?'（月營收 YoY 連續轉負、訂單轉弱時，市場會改用它評價）':'（接單旺、獲利穩定時，市場用它評價）'}：</div>`+valBar(v.also,v[v.also]);
   const rest=['pe','pb','dy'].filter(k=>k!==v.primary&&k!==v.also).map(k=>{const b=v[k];return `${VAL_NAME[k]} ${b.cur??'—'}${b.cur!=null&&k==='dy'?'%':''}${b.pct!=null?`（第 ${b.pct} 百分位）`:''}`;});
+  if(v.roe&&v.roe.cur!=null)rest.push(`ROE≈P/B÷P/E ${v.roe.cur}%${v.roe.pct!=null?`（第 ${v.roe.pct} 百分位）`:''}`);
   h+=`<div class=neu style="margin-top:6px;font-size:11px">其他：${rest.join('　')}${v.loss_months?`　｜　過去 5 年有 ${v.loss_months} 個月底是虧損（P/E 空白）`:''}</div>`;
-  h+=`<div class=foot style="text-align:left">資料：證交所／櫃買中心每月底 P/E、P/B、殖利率（${esc(VAL.months[0]||'')}～${esc(VAL.as_of||'')}）。只說明「跟它自己過去比」貴或便宜；估值是 6–24 個月的安全邊際參考，不是短線進出訊號，也不是買賣建議。</div></div>`;
+  h+=valEvalHtml(v);
+  h+=`<div class=foot style="text-align:left">資料：證交所／櫃買中心每月底 P/E、P/B、殖利率（${esc(VAL.months[0]||'')}～${esc(VAL.as_of||'')}）。百分位＝現在的值比過去幾 % 的月份高（殖利率反過來看）；只說明「跟它自己過去比」貴或便宜，低不等於該買；估值是 6–24 個月的安全邊際參考，不是短線進出訊號，也不是買賣建議。</div></div>`;
   return h;
 }
 // 🗓 提及時間軸（立場由 stance_label.py 以本機 AI 判讀）
