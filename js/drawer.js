@@ -127,6 +127,25 @@ function valHtml(code){
   h+=`<div class=foot style="text-align:left">資料：證交所／櫃買中心每月底 P/E、P/B、殖利率（${esc(VAL.months[0]||'')}～${esc(VAL.as_of||'')}）。百分位＝現在的值比過去幾 % 的月份高（殖利率反過來看）；只說明「跟它自己過去比」貴或便宜，低不等於該買；估值是 6–24 個月的安全邊際參考，不是短線進出訊號，也不是買賣建議。</div></div>`;
   return h;
 }
+// 🤖 模型評分（edgexpert ~/stockml：LightGBM，前 30% 成交金額股票的 60 個交易日相對排名）
+const ML_CC={'相對強勢':'v-ok','中性':'v-na','風險偏高':'v-warn'};
+function mlHtml(code){
+  if(!ML||!ML.stocks)return '';
+  const s=ML.stocks[code], pc=x=>Math.round(x*100)+'%';
+  const age=Math.round((Date.now()-new Date(ML.as_of))/864e5);
+  let h=`<div class=sec><h4>🤖 模型評分 <span class=neu>（之後 60 個交易日，相對排名）</span>${s?` <span class="${ML_CC[s.state]||'v-na'}">${esc(s.state)}</span>`:''}</h4>`;
+  if(!s)return h+`<div class=neu>這檔不在當月「60 日平均成交金額前 30%」名單，模型不評分（量小的股票容易被少數人影響，規律不穩）。</div></div>`;
+  const c=ML.calibration[s.decile], lo=ML.calibration[1], hi=ML.calibration[10];
+  h+=`<div>在 ${ML.n} 檔裡排第 <b>${s.rank_pct}</b> 百分位（第 ${s.decile} 組／共 10 組，10＝最好）</div>`;
+  h+=`<div style="display:flex;gap:2px;margin:6px 0">${[1,2,3,4,5,6,7,8,9,10].map(d=>`<div style="flex:1;height:10px;border-radius:2px;background:${d===s.decile?'#d29922':d<=3?'#5a2d2d':d>=8?'#1f4d2e':'#30363d'}"></div>`).join('')}</div>`;
+  h+=`<div class=ck-q>過去同一組（第 ${s.decile} 組）的股票，之後 60 個交易日：<b>跑贏 0050 ${pc(c.beat_0050)}</b>、<b>跌超過 10% ${pc(c.drop10)}</b>、漲超過 10% ${pc(c.up10)}`+
+     `<div class=neu style="font-size:11px;margin-top:2px">對照：最低組 跑贏 ${pc(lo.beat_0050)}／跌超過 10% ${pc(lo.drop10)}　・　最高組 跑贏 ${pc(hi.beat_0050)}／跌超過 10% ${pc(hi.drop10)}</div></div>`;
+  h+=`<div class=neu style="margin-top:6px;font-size:11px">怎麼用：模型最可靠的是<b>分辨風險</b>（低分組跌深的機率是高分組的兩倍以上），以及同一批候選股之間比較；連最高組跑贏 0050 的機率也不到一半，不要當成「買了會贏大盤」。</div>`;
+  if(ML.warning)h+=`<div class=ck-risk style="margin-top:4px">⚠ ${esc(ML.warning)}</div>`;
+  if(age>5)h+=`<div class=ck-risk style="margin-top:4px">⚠ 分數是 ${esc(ML.as_of)} 的，已 ${age} 天沒更新</div>`;
+  h+=`<div class=foot style="text-align:left">資料 ${esc(ML.as_of)}｜模型 ${esc(ML.model_trained||'')} 訓練（每月重練）｜樣本外驗證 ${esc(ML.cal_meta.from)}～${esc(ML.cal_meta.to)}：排名相關 ${ML.oos.ic}（${pc(ML.oos.ic_pos)} 的月份為正），近 12 個月 ${ML.recent_ic}。只用當時已知的價格、估值、月營收；不含消息面。是歷史統計，不是買賣建議。</div></div>`;
+  return h;
+}
 // 🗓 提及時間軸（立場由 stance_label.py 以本機 AI 判讀）
 const STANCE_TAG={bull:['看多','t-bull'],bear:['看空','t-bear'],neutral:['只是提到','t-neu']};
 function timelineHtml(code,limit,title){
@@ -217,6 +236,7 @@ function openDrawer(code){
   }
   html+=checkupHtml(code,st);
   html+=valHtml(code);
+  html+=mlHtml(code);
   html+=chainSecHtml();
   html+=fundHtml(f,'尚未生成此檔基本面檢查（首次排程後自動補齊）',code);
   html+=timelineHtml(code,25,'🗓 90天提及時間軸');
@@ -236,6 +256,7 @@ function openPfDrawer(code){
   if(L.signals&&L.signals.length)html+=`<div style="margin-top:6px">${L.signals.map(x=>`<span class="tag t-ma">${x}</span>`).join(' ')}</div>`;
   html+=`<div class=foot style="text-align:left;margin-top:6px">${tpLadderLine(L)}</div>${anchorsHtml(L)}</div>`;
   html+=valHtml(code);
+  html+=mlHtml(code);
   html+=chainSecHtml();
   html+=fundHtml(f,'尚未生成此檔基本面檢查',code);
   html+=timelineHtml(code,15,'🗓 90天分析師提及時間軸');
