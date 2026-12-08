@@ -14,7 +14,7 @@ export function loadConfig(){
 }
 
 // —— 造型預設：槽位依序比對關鍵字（代號末段＋名稱＋英文名），沒比到的節點依序填剩下的槽位，再不夠就沿主軸均分 ——
-const PRESET_BY_ID={'ai-rack':'rack',ev:'car',rocket:'rocket',leo:'satellite'};
+const PRESET_BY_ID={'ai-rack':'rack',ev:'car',rocket:'rocket',leo:'satellite',robot:'humanoid',drone:'drone',cowos:'package',cpo:'cpo'};
 const PRESETS={
   rack:{ // 直立機櫃：y 朝上，+z 為正面（托盤往前抽出）
     slots:[
@@ -79,6 +79,64 @@ const PRESETS={
     ],
     overflow:{from:[-2.6,1.7,0],to:[2.6,1.7,0],size:[.36,.3,.36],explode:[0,.9,0]},
   },
+  humanoid:{ // 人形機器人：y 朝上、身高約 1.7，+z 為正面；四肢左右鏡射
+    slots:[
+      {re:/結構|機身|骨架|軀幹|torso|structure|外殼|機殼|輕量/,shape:'box',pos:[0,1.1,0],size:[.42,.55,.24],explode:[0,0,0]},
+      {re:/感知|視覺|相機|鏡頭|camera|vision|sensor|perception|頭/,shape:'box',pos:[0,1.52,0],size:[.2,.24,.2],explode:[0,.55,0]},
+      {re:/致動|關節|actuator|joint|減速|reducer|harmonic|諧波|馬達|motor/,deco:true,shape:'cyl',axis:'y',mirror:'x',pos:[.29,1.1,0],size:[.12,.55,.12],explode:[.45,0,0]},
+      {re:/靈巧手|手部|hand|gripper|夾爪|手指|finger/,deco:true,shape:'box',mirror:'x',pos:[.29,.73,0],size:[.1,.16,.06],explode:[.6,-.25,0]},
+      {re:/腿|下肢|leg|行走|locomotion|螺桿|screw|滾柱/,deco:true,shape:'cyl',axis:'y',mirror:'x',pos:[.1,.42,0],size:[.14,.8,.14],explode:[.3,-.35,0]},
+      {re:/運算|ai|soc|computer|主板|大腦|brain|晶片|chip|控制/,shape:'box',pos:[0,1.17,-.17],size:[.3,.3,.1],explode:[0,.1,-.6]},
+      {re:/電池|battery|電源|power|能源/,shape:'box',pos:[0,.88,-.17],size:[.3,.2,.1],explode:[0,-.15,-.6]},
+      {re:/組裝|整機|assembly|品牌|brand|oem|系統整合/,shape:'plate',pos:[0,-.02,0],size:[.9,.04,.6],explode:[0,-.45,0]},
+    ],
+    overflow:{from:[-.75,.3,0],to:[-.75,1.5,0],size:[.18,.18,.18],explode:[-.4,0,0]},
+  },
+  drone:{ // 四軸無人機：X 型機臂（rot＝繞 y 旋轉角度，鏡射時自動翻轉）
+    slots:[
+      {re:/機身|機架|結構|frame|airframe|body|複材|碳纖|composite/,shape:'box',pos:[0,.3,0],size:[.5,.14,.5],explode:[0,0,0]},
+      {re:/機臂|\barm/,deco:true,shape:'box',rot:45,mirror:'xz',pos:[.396,.3,.396],size:[.4,.04,.06],explode:[.25,0,.25]},
+      {re:/動力|馬達|電機|motor|電調|esc|propulsion|推進/,deco:true,shape:'cyl',axis:'y',mirror:'xz',pos:[.537,.345,.537],size:[.12,.08,.12],explode:[.45,.15,.45]},
+      {re:/螺旋槳|槳|propeller|\bprop/,deco:true,shape:'cyl',axis:'y',mirror:'xz',pos:[.537,.395,.537],size:[.46,.012,.46],explode:[.5,.5,.5]},
+      {re:/電池|battery|電芯|cell|電源/,shape:'box',pos:[0,.41,0],size:[.3,.08,.2],explode:[0,.5,0]},
+      {re:/飛控|運算|ai|soc|computer|主板|控制|晶片|chip/,shape:'box',pos:[0,.465,0],size:[.2,.03,.15],explode:[0,.85,0]},
+      {re:/通訊|圖傳|數傳|gnss|天線|antenna|導航|衛星|link|radio|通信/,shape:'cyl',axis:'y',mirror:'x',pos:[.12,.5,-.18],size:[.025,.2,.025],explode:[.3,.45,-.3]},
+      {re:/酬載|光電|鏡頭|熱像|camera|gimbal|雲台|\beo\b|\bir\b|payload|感測/,shape:'sphere',pos:[0,.15,.12],size:[.16,.16,.16],explode:[0,-.45,.35]},
+      {re:/起落架|腳架|landing|gear/,deco:true,shape:'box',mirror:'x',pos:[.18,.12,0],size:[.03,.22,.4],explode:[.35,-.3,0]},
+      {re:/地面站|反無人機|ground|station|遙控|gcs|counter|反制/,shape:'box',pos:[1.05,.2,0],size:[.3,.4,.3],explode:[.5,0,0]},
+      {re:/組裝|整機|assembly|品牌|brand|系統整合|oem/,shape:'plate',pos:[0,-.02,0],size:[1.8,.04,1.8],explode:[0,-.5,0]},
+    ],
+    overflow:{from:[-1.05,.15,-.5],to:[-1.05,.15,.5],size:[.25,.25,.25],explode:[-.5,0,0]},
+  },
+  cpo:{ // CPO 交換器：主板上一顆封裝，ASIC 四周圍光引擎，雷射光源與光纖從板邊進出
+    slots:[
+      {re:/交換器|switch/,shape:'plate',pos:[0,.05,0],size:[1.8,.1,1.6],explode:[0,-.45,0]},
+      {re:/封裝|package|cowos|osat|測試|test/,shape:'plate',pos:[0,.13,0],size:[1.1,.06,1.1],explode:[0,0,0]},
+      {re:/asic|交換晶片/,deco:true,shape:'box',pos:[0,.2,0],size:[.3,.08,.3],explode:[0,.35,0]},
+      {re:/光引擎|engine|pic|eic|矽光|photonic/,shape:'box',mirror:'xz',pos:[.33,.2,.33],size:[.3,.08,.3],explode:[.3,.45,.3]},
+      {re:/雷射|laser|光源/,shape:'box',pos:[0,.15,.7],size:[.5,.1,.2],explode:[0,.1,.55]},
+      {re:/光纖|fiber|fau|mpo|連接/,shape:'box',pos:[0,.13,-.7],size:[.8,.06,.2],explode:[0,.1,-.55]},
+      {re:/可插拔|pluggable|transceiver|光模組/,shape:'box',pos:[-.72,.15,0],size:[.3,.1,.8],explode:[-.55,.1,0]},
+      {re:/scale|機櫃內|rack/,shape:'box',pos:[.72,.15,0],size:[.3,.1,.8],explode:[.55,.1,0]},
+    ],
+    overflow:{from:[-.7,.3,-.95],to:[.7,.3,-.95],size:[.25,.2,.25],explode:[0,0,-.5]},
+  },
+  package:{ // 先進封裝：載板→中介層→晶片＋HBM→散熱蓋，旁邊放設備與測試
+    slots:[
+      {re:/載板|substrate|abf|基板/,shape:'plate',pos:[0,.05,0],size:[1.6,.1,1.6],explode:[0,-.45,0]},
+      {re:/中介層|interposer|cowos|soic|封裝|package|osat|封測/,shape:'plate',pos:[0,.13,0],size:[1.2,.06,1.0],explode:[0,0,0]},
+      {re:/gpu|asic|晶片設計|設計|design|die|前段|製程|晶圓|wafer|foundry|晶粒|交換器晶片/,shape:'box',pos:[0,.2,0],size:[.5,.08,.7],explode:[0,.45,0]},
+      {re:/hbm|記憶體|memory|dram/,shape:'stack',count:8,mirror:'x',pos:[.4,.24,0],size:[.22,.16,.7],explode:[.35,.45,0]},
+      {re:/散熱|lid|蓋|thermal|均熱/,shape:'box',pos:[0,.34,0],size:[1.25,.04,1.05],explode:[0,1,0]},
+      {re:/光引擎|optical engine|pic|eic|矽光|photonic|光學/,shape:'box',mirror:'xz',pos:[.62,.15,.62],size:[.26,.06,.26],explode:[.4,.3,.4]},
+      {re:/雷射|laser|光源/,shape:'box',pos:[0,.15,1.05],size:[.6,.2,.3],explode:[0,0,.6]},
+      {re:/光纖|fiber|fau|mpo|連接器|connector|跳線/,shape:'box',pos:[0,.12,-1.0],size:[.9,.1,.2],explode:[0,0,-.6]},
+      {re:/材料|material|化學|膜|底填|underfill|chemical/,shape:'box',pos:[-1.15,.15,0],size:[.4,.3,.6],explode:[-.5,0,0]},
+      {re:/設備|equipment|tool|機台|擴產/,shape:'box',pos:[1.15,.25,0],size:[.4,.5,.6],explode:[.5,0,0]},
+      {re:/測試|test|探針|probe|socket|檢測/,shape:'box',pos:[1.15,.15,.85],size:[.4,.3,.4],explode:[.5,0,.4]},
+    ],
+    overflow:{from:[-1.15,.12,.9],to:[-1.15,.12,-.9],size:[.3,.24,.3],explode:[-.5,0,0]},
+  },
 };
 export function presetFor(p){
   const c=CFG&&CFG[p.id];
@@ -99,7 +157,7 @@ const isVec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>isFinite(+x));
 
 function slotLayout(P,kids){
   const slots=P.slots, used=slots.map(()=>false), out=[], rest=[];
-  const take=(c,si)=>{used[si]=true;const s=slots[si];out.push({code:c.code,node:c,shape:s.shape,pos:s.pos.slice(),size:s.size.slice(),explode:s.explode.slice(),mirror:s.mirror,axis:s.axis,count:s.count||qtyCount(c)||0,slot:si});};
+  const take=(c,si)=>{used[si]=true;const s=slots[si];out.push({code:c.code,node:c,shape:s.shape,pos:s.pos.slice(),size:s.size.slice(),explode:s.explode.slice(),mirror:s.mirror,axis:s.axis,rot:s.rot||0,shell:!!s.shell,count:s.count||qtyCount(c)||0,slot:si});};
   for(const c of kids){const t=textOf(c);const si=slots.findIndex((s,i)=>!used[i]&&s.re.test(t));si>=0?take(c,si):rest.push(c);}
   // 沒比到關鍵字的節點依序填「非裝飾」空槽；裝飾槽（輪子、太陽能板、機櫃框…）留給造型辨識度，空著時畫成半透明不可點的外形
   const left=[];
@@ -108,20 +166,20 @@ function slotLayout(P,kids){
   left.forEach((c,i)=>out.push({code:c.code,node:c,shape:qtyCount(c)?'stack':'box',count:qtyCount(c),pos:lerp3(O.from,O.to,left.length===1?.5:i/(left.length-1)),size:O.size.slice(),explode:O.explode.slice(),slot:'overflow'}));
   const ord=new Map(kids.map((c,i)=>[c.code,i]));
   out.sort((a,b)=>ord.get(a.code)-ord.get(b.code));
-  out.ghosts=slots.filter((s,i)=>!used[i]&&s.deco).map(s=>({shape:s.shape,pos:s.pos.slice(),size:s.size.slice(),explode:s.explode.slice(),mirror:s.mirror,axis:s.axis,count:s.count||6}));
+  out.ghosts=slots.filter((s,i)=>!used[i]&&s.deco).map(s=>({shape:s.shape,pos:s.pos.slice(),size:s.size.slice(),explode:s.explode.slice(),mirror:s.mirror,axis:s.axis,rot:s.rot||0,count:s.count||6}));
   return out;
 }
 // 子層／generic：組合時緊密拼成一塊方陣，拆解時拉開並浮起
 const STAGE_SHAPE={material:['cyl',.55],component:['plate',.3],equipment:['box',.95],module:['box',.6],assembly:['plate',.24],design:['box',.45],brand:['box',.45]};
 function gridLayout(kids){
-  const n=kids.length, cols=Math.ceil(Math.sqrt(n)), rows=Math.ceil(n/cols), U=1, GAP=.04, SPREAD=.95;
+  const n=kids.length, cols=Math.ceil(Math.sqrt(n)), rows=Math.ceil(n/cols), U=1, GAP=.03, SPREAD=.95;
   return kids.map((c,i)=>{
     const r=Math.floor(i/cols), col=i%cols, q=qtyCount(c);
     let [shape,h]=STAGE_SHAPE[c.stage]||['box',.5];
     h*=1+Math.min(1.2,Math.log2(1+countDesc(c))*.18);
     if(q&&shape!=='cyl')shape='stack';
     const cx=col-(cols-1)/2, cz=r-(rows-1)/2;
-    return {code:c.code,node:c,shape,count:q,axis:'y',pos:[cx*(U+GAP),h/2,cz*(U+GAP)],size:[U*.96,h,U*.96],
+    return {code:c.code,node:c,shape,count:q,axis:'y',pos:[cx*(U+GAP),h/2,cz*(U+GAP)],size:[U,h,U],
       explode:[cx*SPREAD,.55+((col+r)%2)*.3,cz*SPREAD],slot:'grid'};
   });
 }
@@ -148,7 +206,9 @@ export function computeLayout(product,focus,isRoot){
     const o=ov[it.code]; if(!o||typeof o!=='object')continue;
     for(const k of ['pos','size','explode'])if(isVec(o[k]))it[k]=o[k].map(Number);
     for(const k of ['shape','color','mirror','axis'])if(typeof o[k]==='string')it[k]=o[k];
+    if(isFinite(+o.rot)&&o.rot!==undefined)it.rot=+o.rot;
     if(o.count>0)it.count=Math.min(32,o.count|0);
+    if(typeof o.shell==='boolean')it.shell=o.shell;
     it.override=true;
   }
   return {preset,items,ghosts};
@@ -199,6 +259,7 @@ function colorFrom(str,fallback){
   return base.lerp(new THREE.Color(`rgb(${r|0},${g|0},${b|0})`),Math.min(1,a*1.1));
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const STAGGER=.45; // 各塊出發時間錯開的比例（0＝同時動）
 
 // —— 檢視器 ——
 export class Viewer{
@@ -329,7 +390,7 @@ export class Viewer{
       const meshes=[]; g.traverse(ch=>{if(ch.isMesh){ch.userData.code=it.code;meshes.push(ch);}}); g.userData.code=it.code;
       this.root.add(g);
       const label=document.createElement('div'); label.className='v3l off'; label.dataset.code=it.code; this.labelsEl.appendChild(label);
-      this.blocks.push({it,code:it.code,node:it.node,detail:true,mats:[...K.mats.values()],inst:[{g,base:c.clone(),ex:new THREE.Vector3(...it.explode)}],meshes,label,lw:0,lh:0,visible:true,anchorY:it.size[1]/2});
+      this.blocks.push({it,code:it.code,node:it.node,detail:true,mats:[...K.mats.values()],inst:[{g,base:c.clone(),ex:new THREE.Vector3(...it.explode),size:it.size}],meshes,label,lw:0,lh:0,visible:true,anchorY:it.size[1]/2});
     }
     // 沒有對應模型的節點：排在模型右側一列
     const pend=items.filter(it=>it.slot==='pending');
@@ -346,6 +407,7 @@ export class Viewer{
         const {g}=buildShape(it,gm,gl,this.geos);
         (MIRRORS[it.mirror]||[[1,1,1]]).forEach((s,i)=>{
           const gi=i?g.clone(true):g; this.root.add(gi);
+          if(it.rot)gi.rotation.y=-THREE.MathUtils.degToRad(it.rot)*s[0]*s[2];
           this.ghosts.push({g:gi,base:new THREE.Vector3(it.pos[0]*s[0],it.pos[1]*s[1],it.pos[2]*s[2]),ex:new THREE.Vector3(it.explode[0]*s[0],it.explode[1]*s[1],it.explode[2]*s[2]),size:it.size});
         });
       }
@@ -362,50 +424,73 @@ export class Viewer{
         const gi=i?g.clone(true):g;
         const base=new THREE.Vector3(it.pos[0]*s[0],it.pos[1]*s[1],it.pos[2]*s[2]);
         const ex=new THREE.Vector3(it.explode[0]*s[0],it.explode[1]*s[1],it.explode[2]*s[2]);
+        if(it.rot)gi.rotation.y=-THREE.MathUtils.degToRad(it.rot)*s[0]*s[2];
         gi.traverse(ch=>{if(ch.isMesh){ch.userData.code=it.code;allMeshes.push(ch);}});
-        gi.userData.code=it.code; this.root.add(gi); inst.push({g:gi,base,ex});
+        gi.userData.code=it.code; this.root.add(gi); inst.push({g:gi,base,ex,size:it.size});
       });
       const label=document.createElement('div'); label.className='v3l off'; label.dataset.code=it.code;
       this.labelsEl.appendChild(label);
       this.blocks.push({it,code:it.code,node:it.node,mat,lineMat,inst,meshes:allMeshes,label,lw:0,lh:0,visible:true,anchorY:it.size[1]/2});
     }
-    // 外框：組合＋拆解兩種狀態的包絡
-    const box=new THREE.Box3();
-    for(const b of this.blocks)for(const s of b.inst)for(const t of [0,1]){
-      const c=s.base.clone().addScaledVector(s.ex,t), hs=new THREE.Vector3(...b.it.size).multiplyScalar(.5);
-      box.expandByPoint(c.clone().sub(hs)); box.expandByPoint(c.clone().add(hs));
-    }
-    for(const s of this.ghosts)for(const t of [0,1]){
-      const c=s.base.clone().addScaledVector(s.ex,t), hs=new THREE.Vector3(...s.size).multiplyScalar(.5);
-      box.expandByPoint(c.clone().sub(hs)); box.expandByPoint(c.clone().add(hs));
-    }
-    this.box=box;
+    // 動畫順序：拆解時離中心最遠、位移最大的塊先動；組合時反過來，最後一塊歸位
+    const movers=this._movers().map(s=>({s,size:s.size}));
+    const ranked=movers.filter(m=>m.s.ex.lengthSq()>1e-9).sort((a,b)=>b.s.ex.length()-a.s.ex.length());
+    const groups=[];for(const m of ranked){const L=m.s.ex.length(), g=groups[groups.length-1];if(g&&Math.abs(g.L-L)<.02)g.items.push(m);else groups.push({L,items:[m]});}
+    groups.forEach((g,i)=>g.items.forEach(m=>{m.s.order=groups.length>1?i/(groups.length-1):0;}));
+    for(const m of movers)if(m.s.order==null)m.s.order=0;
+    // 外框：組合（t=0）與拆解（t=1）各一個，鏡頭依狀態取景
+    const boxAt=t=>{const box=new THREE.Box3();
+      for(const m of movers){const c=m.s.base.clone().addScaledVector(m.s.ex,t), hs=new THREE.Vector3(...m.size).multiplyScalar(.5);
+        box.expandByPoint(c.clone().sub(hs)); box.expandByPoint(c.clone().add(hs));}
+      return box;};
+    this.boxes=[boxAt(0),boxAt(1)];
+    const box=this.boxes[0].clone().union(this.boxes[1]); this.box=box;
     const size=box.getSize(new THREE.Vector3()), span=Math.max(size.x,size.z)*1.3+.5;
     this.grid=new THREE.GridHelper(span,Math.max(4,Math.round(span/(span>8?1:.25))),0x2d333b,0x1a2029);
     this.grid.position.set((box.min.x+box.max.x)/2,box.min.y-.02,(box.min.z+box.max.z)/2);
     this.scene.add(this.grid);
   }
-  fit(){
-    if(!this.box)return;
-    const c=this.box.getCenter(new THREE.Vector3()), r=Math.max(.5,this.box.getSize(new THREE.Vector3()).length()/2);
-    // 依外框 8 個角的實際投影反覆調整距離：模型填滿「左右標籤欄之間」的區域
-    const W=Math.max(1,this.stage.clientWidth), H=Math.max(1,this.stage.clientHeight), side=this._sideW()+26;
-    const top=44, bot=this._infoH()+8, fx=Math.max(.3,(W-2*side)/W), ndcC=(bot-top)/H, fy=(H-top-bot)/H*.94;
+  // 取景範圍：左右標籤欄之間、上方工具列與下方說明條之間（NDC 半寬/半高比例）；量一次，動畫中沿用
+  _frameArea(){
+    const W=Math.max(1,this.stage.clientWidth), H=Math.max(1,this.stage.clientHeight), side=this._sideW()+16;
+    const top=44, bot=this._infoH()+8;
     this._applyOffset();
+    this.area={fx:Math.max(.3,(W-2*side)/W)*.94, fy:(H-top-bot)/H*.92};
+  }
+  // 依視角方向，求剛好把外框 8 個角都放進取景範圍的距離與中心（中心取投影後的中心，模型不偏一邊）
+  _frameFor(box,dir){
+    const cam=this.camera, f=dir.clone().negate(), r=new THREE.Vector3().crossVectors(f,cam.up).normalize(), u=new THREE.Vector3().crossVectors(r,f);
+    const tv=Math.tan(THREE.MathUtils.degToRad(cam.fov)/2), th=tv*cam.aspect, A=this.area||{fx:.8,fy:.8};
+    const c=box.getCenter(new THREE.Vector3()), pts=[];
+    for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])pts.push(new THREE.Vector3(x,y,z).sub(c));
+    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+    for(const p of pts){const px=p.dot(r),py=p.dot(u);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);}
+    const shift=r.clone().multiplyScalar((x0+x1)/2).addScaledVector(u,(y0+y1)/2);
+    c.add(shift); for(const p of pts)p.sub(shift);
+    let D=0;
+    for(const p of pts){const depth=p.dot(dir);D=Math.max(D,depth+Math.abs(p.dot(r))/(th*A.fx),depth+Math.abs(p.dot(u))/(tv*A.fy));}
+    return {c,D:Math.max(D,.05)};
+  }
+  // 以各塊目前的實際位置算外框（錯開動畫時各塊進度不同，不能用整體進度內插）
+  _liveBox(){
+    const box=new THREE.Box3(), hs=new THREE.Vector3(), c=new THREE.Vector3();
+    for(const s of this._movers()){c.copy(s.base).addScaledVector(s.ex,s.ti);hs.set(...s.size).multiplyScalar(.5);
+      box.expandByPoint(c.clone().sub(hs));box.expandByPoint(c.clone().add(hs));}
+    return box;
+  }
+  _fitNow(){return this._frameFor(this._liveBox(),this._viewDir());}
+  _viewDir(){return this.camera.position.clone().sub(this.controls.target).normalize();}
+  _movers(){const out=[];for(const b of this.blocks)for(const s of b.inst)out.push(s);for(const s of this.ghosts||[])out.push(s);return out;}
+  fit(){
+    if(!this.box||this.box.isEmpty())return;
+    this._frameArea();
     const dir=new THREE.Vector3(...(this.view||[.85,.55,1.45])).normalize();
-    const mn=this.box.min, mx=this.box.max, corners=[];
-    for(const x of [mn.x,mx.x])for(const y of [mn.y,mx.y])for(const z of [mn.z,mx.z])corners.push(new THREE.Vector3(x,y,z));
-    let dist=r*2.5;
-    for(let k=0;k<8;k++){
-      this.camera.position.copy(c).addScaledVector(dir,dist); this.camera.lookAt(c);
-      this.camera.near=dist/100; this.camera.far=dist*20; this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld();
-      let ex=0,ey=0; for(const p of corners){const v=p.clone().project(this.camera);ex=Math.max(ex,Math.abs(v.x));ey=Math.max(ey,Math.abs(v.y-ndcC));}
-      const s=Math.max(ex/fx,ey/fy); if(!isFinite(s)||s<=0)break;
-      dist*=1+(s-1)*.8; dist=Math.max(r*.6,dist);
-    }
-    this.camera.position.copy(c).addScaledVector(dir,dist);
-    this.camera.near=dist/100; this.camera.far=dist*20; this.camera.updateProjectionMatrix();
-    this.controls.target.copy(c); this.controls.minDistance=r*.2; this.controls.maxDistance=r*6; this.controls.update();
+    this.camera.position.copy(this.controls.target).addScaledVector(dir,1);
+    const {c,D}=this._fitNow();
+    this.camera.position.copy(c).addScaledVector(dir,D);
+    const R=Math.max(.1,this.box.getSize(new THREE.Vector3()).length());
+    this.camera.near=R/200; this.camera.far=R*40; this.camera.updateProjectionMatrix();
+    this.controls.target.copy(c); this.controls.minDistance=D*.2; this.controls.maxDistance=D*5; this.controls.update();
     this.dirty=true;
   }
   // o: {key, product, focus, isRoot, selected, explode, startT, colorOf(node), baseColorOf, labelHtml(node), hitOf(node)->'full'|'part'|null|undefined, onlyTheme}
@@ -415,6 +500,7 @@ export class Viewer{
     if(fresh){
       this.key=o.key; this._build(o);
       this.t=o.startT!=null?o.startT:(o.explode?1:0); this.target=this.t; this.anim=null;
+      for(const s of this._movers())s.ti=this.t;
     }
     this.setExploded(!!o.explode);
     this.selected=o.selected; this.hover=null;
@@ -424,9 +510,15 @@ export class Viewer{
     this.dirty=true;
   }
   setExploded(on){
-    if(this.target!==(on?1:0)&&this.focusInfo){this.target=on?1:0;this._info();}
-    const to=on?1:0; if(to===this.target&&!this.anim&&this.t===to)return;
-    this.target=to; this.anim={from:this.t,to,start:performance.now(),dur:750};
+    const to=on?1:0;
+    if(this.target!==to&&this.focusInfo){this.target=to;this._info();}
+    if(!this.anim&&this.t===to)return;
+    this.target=to;
+    for(const s of this._movers())s.t0=s.ti;
+    // 鏡頭跟著外框縮放：保留使用者手動的縮放倍率與平移量
+    this._frameArea();
+    const f=this._fitNow(), dist=this.camera.position.distanceTo(this.controls.target);
+    this.anim={from:this.t,to,start:performance.now(),dur:450+700*Math.abs(to-this.t),zoom:dist/f.D,pan:this.controls.target.clone().sub(f.c)};
     this.dirty=true;
   }
   _restyle(){
@@ -454,7 +546,8 @@ export class Viewer{
       b.mat.color.copy(colorFrom(o.colorOf?o.colorOf(b.node):null,b.it.color));
       b.mat.emissive.setHex(em); b.mat.emissiveIntensity=ei;
       const dim=themeOn&&!hit&&!sel&&!hov;
-      b.mat.opacity=dim?.2:(b.it.shape==='frame'?.95:1); b.mat.depthWrite=!dim;
+      // 外殼（車身、火箭一級）半透明，組合時看得到裡面
+      b.mat.opacity=dim?.2:b.it.shell?(sel||hov?.6:.34):(b.it.shape==='frame'?.95:1); b.mat.depthWrite=!dim&&!b.it.shell;
       b.lineMat.color.setHex(sel?0x79c0ff:hov?0xa5d6ff:(hit?0x4fd1c5:0x0b0f15)); b.lineMat.opacity=sel||hov||hit?.95:(dim?.15:.55);
       b.label.classList.toggle('sel',sel); b.label.classList.toggle('hov',hov);
       b.label.classList.toggle('hit',!!hit); b.label.classList.toggle('dim',dim);
@@ -465,20 +558,26 @@ export class Viewer{
   _frame(){
     if(this.controls.update())this.dirty=true;
     if(this.anim){
-      const k=Math.min(1,(performance.now()-this.anim.start)/this.anim.dur);
-      this.t=this.anim.from+(this.anim.to-this.anim.from)*ease(k);
-      if(k>=1){this.t=this.anim.to;this.anim=null;}
+      const A=this.anim, k=Math.min(1,(performance.now()-A.start)/A.dur), out=A.to>A.from, S=STAGGER;
+      this.t=A.from+(A.to-A.from)*ease(k);
+      for(const s of this._movers()){
+        const st=(out?s.order:1-s.order)*S, lk=Math.max(0,Math.min(1,(k-st)/(1-S)));
+        s.ti=s.t0+(A.to-s.t0)*ease(lk);
+      }
+      const f=this._fitNow(), dir=this._viewDir();
+      this.controls.target.copy(f.c).add(A.pan);
+      this.camera.position.copy(this.controls.target).addScaledVector(dir,f.D*A.zoom);
+      if(k>=1){this.t=A.to;this.anim=null;for(const s of this._movers())s.ti=A.to;}
       this.dirty=true;
     }
     if(this.needPick&&this.mouse){this.needPick=false;this._setHover(this._pick());}
     if(!this.dirty)return;
     this.dirty=false;
-    for(const b of this.blocks)for(const s of b.inst)s.g.position.copy(s.base).addScaledVector(s.ex,this.t);
-    for(const s of this.ghosts||[])s.g.position.copy(s.base).addScaledVector(s.ex,this.t);
+    for(const s of this._movers())s.g.position.copy(s.base).addScaledVector(s.ex,s.ti);
     this.renderer.render(this.scene,this.camera);
     this._layoutLabels();
   }
-  _colW(){return Math.round(Math.max(96,Math.min(176,this.stage.clientWidth*.27)));}
+  _colW(){return Math.round(Math.max(84,Math.min(132,this.stage.clientWidth*.19)));}
   // 主點往上移：模型置中在「上方工具列」與「下方說明條」之間
   _applyOffset(){const W=Math.max(1,this.stage.clientWidth),H=Math.max(1,this.stage.clientHeight),s=(this._infoH()+8-44)/2;
     if(Math.abs(s)>1)this.camera.setViewOffset(W,H,0,s,W,H);else this.camera.clearViewOffset();this.camera.updateProjectionMatrix();}
@@ -532,6 +631,22 @@ export class Viewer{
     const b=this.blocks.find(x=>x.code===code); if(!b)return null;
     const v=b.inst[0].g.position.clone().project(this.camera), r=this.canvas.getBoundingClientRect();
     return {x:r.left+(v.x*.5+.5)*r.width, y:r.top+(-v.y*.5+.5)*r.height};
+  }
+  // 組合狀態的密合檢查：實體塊兩兩互相穿插（外框、外殼、底板除外）、或離其他塊超過 gap 的漂浮塊
+  fitReport(gap=.05){
+    const open=it=>it.shell||it.shape==='frame'||it.shape==='plate'||it.slot==='self';
+    const bx=[];for(const b of this.blocks)for(const s of b.inst){const hs=new THREE.Vector3(...s.size).multiplyScalar(.5);bx.push({code:b.code,open:open(b.it),box:new THREE.Box3(s.base.clone().sub(hs),s.base.clone().add(hs))});}
+    const overlaps=[],floating=[];
+    for(let i=0;i<bx.length;i++){
+      let near=false;
+      for(let j=0;j<bx.length;j++){if(i===j||bx[i].code===bx[j].code)continue;
+        if(bx[i].box.clone().expandByScalar(gap).intersectsBox(bx[j].box))near=true;
+        if(j>i&&!bx[i].open&&!bx[j].open){const I=bx[i].box.clone().intersect(bx[j].box);if(!I.isEmpty()){const v=I.getSize(new THREE.Vector3());if(v.x*v.y*v.z>1e-4)overlaps.push([bx[i].code,bx[j].code]);}}
+      }
+      for(const gh of this.ghosts||[]){const hs=new THREE.Vector3(...gh.size).multiplyScalar(.5);if(bx[i].box.clone().expandByScalar(gap).intersectsBox(new THREE.Box3(gh.base.clone().sub(hs),gh.base.clone().add(hs))))near=true;}
+      if(!near&&bx.length>1)floating.push(bx[i].code);
+    }
+    return {overlaps,floating:[...new Set(floating)]};
   }
   stats(){
     return {key:this.key,preset:this.preset,blocks:this.blocks.length,ghosts:(this.ghosts||[]).length,codes:this.blocks.map(b=>b.code),
