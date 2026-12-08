@@ -161,6 +161,7 @@ function mlHtml(code){
      `<div class=neu style="font-size:11px;margin-top:2px">對照：最低組 跑贏 ${pc(lo.beat_0050)}／跌超過 10% ${pc(lo.drop10)}　・　最高組 跑贏 ${pc(hi.beat_0050)}／跌超過 10% ${pc(hi.drop10)}</div></div>`;
   h+=`<div class=neu style="margin-top:6px;font-size:11px">怎麼用：模型最可靠的是<b>分辨風險</b>（低分組跌深的機率是高分組的兩倍以上），以及同一批候選股之間比較；連最高組跑贏 0050 的機率也不到一半，不要當成「買了會贏大盤」。</div>`;
   h+=mlPeerHtml(code);
+  h+=etfHeldByHtml(code);
   if(ML.warning)h+=`<div class=ck-risk style="margin-top:4px">⚠ ${esc(ML.warning)}</div>`;
   if(age>5)h+=`<div class=ck-risk style="margin-top:4px">⚠ 分數是 ${esc(ML.as_of)} 的，已 ${age} 天沒更新</div>`;
   h+=`<div class=foot style="text-align:left">資料 ${esc(ML.as_of)}｜模型 ${esc(ML.model_trained||'')} 訓練（每月重練）｜樣本外驗證 ${esc(ML.cal_meta.from)}～${esc(ML.cal_meta.to)}：排名相關 ${ML.oos.ic}（${pc(ML.oos.ic_pos)} 的月份為正），近 12 個月 ${ML.recent_ic}。只用當時已知的價格、估值、月營收；不含消息面。是歷史統計，不是買賣建議。</div></div>`;

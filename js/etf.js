@@ -60,7 +60,42 @@ function etfDrawerHtml(code){
     h+=`<div class=neu style="font-size:11px;margin-top:4px">怎麼看：如果「同樣位置」的中位報酬和上漲機率明顯比「任何時候買」好，代表過去在這種位置買進比較划算；差不多就代表位置沒什麼參考價值。樣本的「段」是連續的期間數，段數少（例如 5 段以下）時結果很不穩。</div>`;
   }else h+=`<div class=neu>${e.kind==='槓桿／反向'?'槓桿／反向型每天重新平衡，長期報酬會被波動侵蝕，歷史位置沒有參考價值，不做統計。':`上市（或可用的資料）只有 ${e.years} 年，不滿 5 年，不做統計。`}</div>`;
   h+=`</div>`;
+  h+=etfHoldHtml(e);
   if(e.risk)h+=`<div class=sec><h4>⚠ 這類 ETF 要注意</h4><div>${esc(e.risk)}</div></div>`;
   h+=`<div class=foot style="text-align:left">資料：FinMind 股價與配息、證交所盤後估計淨值。${e.gap_cut?`${esc(e.gap_cut)} 前有無法還原的價格缺口（例如分割或反分割沒有紀錄），統計只用之後的資料。`:''}歷史統計，不是買賣建議。</div>`;
   return h;
+}
+
+function etfHoldHtml(e){
+  const H=e.hold;
+  if(!H)return `<div class=sec><h4>🧺 成分股</h4><div class=neu>${e.kind==='槓桿／反向'||e.kind==='期貨商品'?'這類 ETF 主要持有期貨契約，沒有股票成分可列。':'目前抓不到這檔的持股資料。'}</div></div>`;
+  let h=`<div class=sec><h4>🧺 成分股 <span class=neu>（${esc(H.date||'')} 投信公告，共 ${H.n} 檔，前 10 大合計 ${H.top10}%）</span></h4>`;
+  if(H.industry&&H.industry.length)
+    h+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px">${H.industry.slice(0,8).map(i=>`<span class=chip style="cursor:default">${esc(i.name)} ${i.w}%</span>`).join('')}</div>`;
+  const ml=c=>ML&&ML.stocks&&c?ML.stocks[c]:null;
+  if(ML&&ML.stocks&&H.tw_w>50){
+    let hi=0,mid=0,lo=0,na=0;
+    for(const x of H.top){const s=ml(x.code),w=x.w||0;if(!s)na+=w;else if(s.decile>=8)hi+=w;else if(s.decile<=3)lo+=w;else mid+=w;}
+    const r=x=>x.toFixed(1)+'%';
+    h+=`<div style="font-size:12px;margin-bottom:6px">前 ${H.top.length} 大持股在個股模型的權重分布：<span class=v-ok>高分組(8–10) ${r(hi)}</span>　中間 ${r(mid)}　<span class=v-warn>低分組(1–3) ${r(lo)}</span>　<span class=neu>模型沒評分 ${r(na)}</span></div>`;
+  }
+  h+=`<div class="tw-wrap"><table class="ptbl"><thead><tr><th>持股</th><th>權重</th><th>較上月</th><th>個股模型</th></tr></thead><tbody>`;
+  for(const x of H.top){
+    const s=ml(x.code);
+    h+=`<tr ${x.code?`data-go="#/stock/${encodeURIComponent(x.code)}"`:''}><td>${x.code?esc(x.code)+' ':''}${esc(x.name)}</td><td>${x.w!=null?x.w+'%':'—'}</td>`+
+       `<td class=${cls(x.chg)}>${x.chg!=null?(x.chg>0?'+':'')+x.chg+'%':'—'}</td><td>${s?`<span class="${ML_CC[s.state]||'v-na'}">${esc(s.state)}</span> ${s.decile}`:'<span class=neu>—</span>'}</td></tr>`;
+  }
+  h+=`</tbody></table></div>`;
+  if(H.n>H.top.length)h+=`<div class=neu style="font-size:11px">只列前 ${H.top.length} 大。</div>`;
+  h+=`<div class=neu style="font-size:11px;margin-top:4px">持股是投信每月公告的資料，會落後約一個月，ETF 之後可能已經調整。「個股模型」是這檔股票自己的模型排名，模型沒有拿來預測 ETF 整體，權重分布只是讓你看這檔 ETF 主要押在哪些股票上。資料：MoneyDJ。</div></div>`;
+  return h;
+}
+
+function etfHeldByHtml(code){
+  const L=ETF&&ETF.held_by&&ETF.held_by[code];
+  if(!L||!L.length)return '';
+  const top=L.slice(0,12);
+  return `<div style="margin-top:10px;font-size:12px"><b>📦 持有這檔的熱門 ETF</b> <span class=neu>（成交值前 30% 的 ETF 裡有 ${L.length} 檔持有）</span></div>`+
+    `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${top.map(([c,w])=>`<span class=chip style="cursor:pointer" data-go="#/stock/${encodeURIComponent(c)}">${esc(c)} ${esc((ETF.etfs[c]||{}).name||'')} ${w}%</span>`).join('')}</div>`+
+    `<div class=neu style="font-size:11px;margin-top:2px">百分比是這檔股票在該 ETF 裡的權重。被很多 ETF 持有的股票，ETF 申購贖回或調整成分時會帶來額外的買賣盤。</div>`;
 }
