@@ -129,6 +129,25 @@ function valHtml(code){
 }
 // 🤖 模型評分（edgexpert ~/stockml：LightGBM，前 30% 成交金額股票的 60 個交易日相對排名）
 const ML_CC={'相對強勢':'v-ok','中性':'v-na','風險偏高':'v-warn'};
+function mlPeerHtml(code){
+  const s=ML.stocks[code];
+  if(!ML.groups||!s.groups||!s.groups.length)return `<div class=neu style="margin-top:8px;font-size:11px">這檔的營收來源沒有明確對應的概念股族群，不做同族群比較。</div>`;
+  let h='';
+  for(const g of s.groups){
+    const G=ML.groups[g]; if(!G)continue;
+    const pos=G.members.indexOf(code)+1;
+    h+=`<div style="margin-top:10px;font-size:12px"><b>同族群：${esc(g)}</b>　這檔在 ${G.members.length} 檔裡模型排第 <b>${pos}</b>`+
+       `<span class=neu>　・族群排名中位數 ${G.median_rank} 百分位、近 3 月漲跌中位數 ${fmt(G.r_3m_median,'%')}</span></div>`;
+    h+=`<div class="tw-wrap"><table class="ptbl"><thead><tr><th>公司</th><th>模型</th><th>近1月%</th><th>近3月%</th></tr></thead><tbody>`;
+    for(const c of G.members){
+      const x=ML.stocks[c], me=c===code;
+      h+=`<tr ${me?'style="background:rgba(210,153,34,.15)"':`data-go="#/stock/${encodeURIComponent(c)}"`}><td>${me?'▶ ':''}${esc(c)} ${esc(x.name||stockName(c))}</td>`+
+         `<td><span class="${ML_CC[x.state]||'v-na'}">${esc(x.state)}</span> ${x.decile}</td><td class=${cls(x.r_1m)}>${fmt(x.r_1m,'%')}</td><td class=${cls(x.r_3m)}>${fmt(x.r_3m,'%')}</td></tr>`;
+    }
+    h+=`</tbody></table></div>`;
+  }
+  return h+`<div class=neu style="font-size:11px;margin-top:2px">族群依各公司主要營收來源分組；同族群一起看，可以分辨是「整個族群在動」還是「這檔自己特別強／弱」。</div>`;
+}
 function mlHtml(code){
   if(!ML||!ML.stocks)return '';
   const s=ML.stocks[code], pc=x=>Math.round(x*100)+'%';
@@ -141,6 +160,7 @@ function mlHtml(code){
   h+=`<div class=ck-q>過去同一組（第 ${s.decile} 組）的股票，之後 60 個交易日：<b>跑贏 0050 ${pc(c.beat_0050)}</b>、<b>跌超過 10% ${pc(c.drop10)}</b>、漲超過 10% ${pc(c.up10)}`+
      `<div class=neu style="font-size:11px;margin-top:2px">對照：最低組 跑贏 ${pc(lo.beat_0050)}／跌超過 10% ${pc(lo.drop10)}　・　最高組 跑贏 ${pc(hi.beat_0050)}／跌超過 10% ${pc(hi.drop10)}</div></div>`;
   h+=`<div class=neu style="margin-top:6px;font-size:11px">怎麼用：模型最可靠的是<b>分辨風險</b>（低分組跌深的機率是高分組的兩倍以上），以及同一批候選股之間比較；連最高組跑贏 0050 的機率也不到一半，不要當成「買了會贏大盤」。</div>`;
+  h+=mlPeerHtml(code);
   if(ML.warning)h+=`<div class=ck-risk style="margin-top:4px">⚠ ${esc(ML.warning)}</div>`;
   if(age>5)h+=`<div class=ck-risk style="margin-top:4px">⚠ 分數是 ${esc(ML.as_of)} 的，已 ${age} 天沒更新</div>`;
   h+=`<div class=foot style="text-align:left">資料 ${esc(ML.as_of)}｜模型 ${esc(ML.model_trained||'')} 訓練（每月重練）｜樣本外驗證 ${esc(ML.cal_meta.from)}～${esc(ML.cal_meta.to)}：排名相關 ${ML.oos.ic}（${pc(ML.oos.ic_pos)} 的月份為正），近 12 個月 ${ML.recent_ic}。只用當時已知的價格、估值、月營收；不含消息面。是歷史統計，不是買賣建議。</div></div>`;
