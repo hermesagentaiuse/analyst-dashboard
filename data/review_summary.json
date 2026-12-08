@@ -1,0 +1,23 @@
+{
+ "generated_at": "2026-12-09T06:26:58+08:00",
+ "pending": 1105,
+ "needs_human": 0,
+ "by_status": {
+  "rejected": 937,
+  "open": 1105,
+  "resolved": 1727
+ },
+ "open_by_reason": {
+  "lookup_failed": 546,
+  "legacy_negative": 559
+ },
+ "this_run": {
+  "resolved": 1727,
+  "rejected": 937,
+  "still_open": 300,
+  "llm_labeled": 0,
+  "llm_verdicts": {},
+  "mcp_calls": 2
+ },
+ "needs_human_list": []
+}
