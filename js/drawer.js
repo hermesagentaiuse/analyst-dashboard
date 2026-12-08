@@ -236,6 +236,7 @@ function drawerIsOpen(){return document.getElementById('drawer').classList.conta
 function closeDrawer(){if(typeof Router!=='undefined'&&Router.isDrawerRoute())Router.leaveDrawer();else hideDrawer();}
 
 function openDrawer(code){
+  if(ETF&&ETF.etfs&&ETF.etfs[code]){showDrawer(etfDrawerHtml(code),code);return;}
   const st=STATS[code]||{};
   const f=FUND[code];
   let html=`<h2>${esc(code)} ${esc(stockName(code))}</h2><div class=sub>點背景或 ✕ 關閉　｜　<a href="#/stock/${encodeURIComponent(code)}" class="permalink">🔗 分享連結</a></div>`;

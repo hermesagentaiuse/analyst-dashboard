@@ -9,6 +9,7 @@ async function boot(){
   MAN=await jget('data/manifest.json'); if(!MAN){document.getElementById('updated').textContent='載入失敗';return}
   document.getElementById('updated').innerHTML='最後更新：'+esc(MAN.updated_at?new Date(MAN.updated_at).toLocaleString('zh-TW'):'—')+'　｜　點分析師切換、點欄位排序、點股票列看詳情　｜　'+lanLink('✏️ 管理我的持股','color:#d29922');
   [STATS,FUND,MENT,MARGIN,FLOW,BIZ,PF,SHORTCOV,EVAL,VAL,ML]=await Promise.all(['stats','fundamentals','mentions','margin_ratio','flow_trends','biz_cycle','portfolio','short_cover','signal_eval','valuation','ml_scores'].map(n=>jget('data/'+n+'.json')));
+  ETF=await jget('data/etf_scores.json');
   STATS=STATS||{}; FUND=FUND||{};
   renderMacro();
   const chips=document.getElementById('chips');
@@ -21,6 +22,7 @@ async function boot(){
     chips.appendChild(b);
   }
   const c=document.createElement('a');c.className='chip';c.dataset.id='chain';c.textContent='🧩 產業鏈';c.href='#/chain';chips.appendChild(c);
+  if(ETF){const e=document.createElement('a');e.className='chip';e.dataset.id='etf';e.textContent='📦 ETF';e.href='#/etf';chips.appendChild(e);}
   Router.start();
   // 背景載入產業鏈資料，用來在主表加 🧩 徽章與題材篩選（不阻塞首屏）
   setTimeout(()=>Concepts.load().then(d=>{if(d){setupThemeFilter();if(cur&&cur!=='chain')renderTable();}}),300);
@@ -33,12 +35,13 @@ function highlightChip(id){
   document.querySelectorAll('.chip').forEach(c=>{
     const on=c.dataset.id===id;
     c.classList.toggle('on',on);
-    c.style.background=on?(id==='all'?'#8957e5':id==='pf'?'#d29922':id==='chain'?'#0e8a7d':((MAN.channels[id]||{}).color||'#58a6ff')):'';
+    c.style.background=on?(id==='all'?'#8957e5':id==='pf'?'#d29922':id==='chain'?'#0e8a7d':id==='etf'?'#0e8a7d':((MAN.channels[id]||{}).color||'#58a6ff')):'';
   });
 }
 function setView(v){
   document.getElementById('viewMain').hidden=v!=='main';
   document.getElementById('viewChain').hidden=v!=='chain';
+  document.getElementById('viewEtf').hidden=v!=='etf';
 }
 
 function pfRow(r){

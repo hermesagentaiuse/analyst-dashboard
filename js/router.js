@@ -18,6 +18,7 @@ const Router={
     if(a==='stock'&&b)return {type:'drawer',code:b};
     if(a==='chain')return b?{type:'product',pid:b,node:c||null}:{type:'chain'};
     if(a==='theme'&&b)return {type:'theme',tid:b};
+    if(a==='etf')return {type:'etf'};
     return {type:'main',tab:null};
   },
   key(r){return r.type==='main'?'main:'+(r.tab||defaultTab()):JSON.stringify(r);},
@@ -44,6 +45,7 @@ const Router={
   },
   async renderBase(r){
     if(r.type==='main'){if(typeof chainLeave==='function')chainLeave();await showMain(r.tab||defaultTab());return;}
+    if(r.type==='etf'){if(typeof chainLeave==='function')chainLeave();cur='etf';highlightChip('etf');setView('etf');window.scrollTo(0,0);renderEtf();return;}
     cur='chain'; highlightChip('chain'); setView('chain');
     const pid=r.type==='product'?r.pid:null;
     if(!pid||pid!==this._lastPid)window.scrollTo(0,0);   // 同產品內切換節點不捲回頂端
