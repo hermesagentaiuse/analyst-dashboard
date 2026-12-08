@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T20:17:01.162583+00:00",
+ "generated_at": "2026-12-08T21:32:05.289184+00:00",
  "benchmark": "0050",
  "entry": "提及隔一個交易日收盤進場（避免用到節目當下還不知道的價格）",
  "period": {
@@ -11,23 +11,23 @@
  "all": {
   "n": 2354,
   "n5": 1882,
-  "n20": 1457,
+  "n20": 1458,
   "excess5_avg": -0.32,
   "beat5_pct": 45.0,
-  "excess20_avg": -2.88,
-  "excess20_med": -2.56,
-  "beat20_pct": 44.0
+  "excess20_avg": -2.89,
+  "excess20_med": -2.58,
+  "beat20_pct": 43.0
  },
  "by_stance": [
   {
    "label": "看多",
    "n": 982,
    "n5": 897,
-   "n20": 664,
+   "n20": 665,
    "excess5_avg": -0.46,
    "beat5_pct": 42.0,
    "excess20_avg": -6.57,
-   "excess20_med": -5.67,
+   "excess20_med": -5.68,
    "beat20_pct": 29.0
   },
   {
@@ -80,12 +80,12 @@
    "label": "何基鼎",
    "n": 211,
    "n5": 196,
-   "n20": 146,
+   "n20": 147,
    "excess5_avg": 0.04,
    "beat5_pct": 44.0,
-   "excess20_avg": -3.77,
-   "excess20_med": -4.55,
-   "beat20_pct": 32.0
+   "excess20_avg": -3.82,
+   "excess20_med": -4.6,
+   "beat20_pct": 31.0
   },
   {
    "label": "郭哲榮",
@@ -137,10 +137,10 @@
    "label": "何基鼎",
    "n": 433,
    "n5": 402,
-   "n20": 309,
+   "n20": 310,
    "excess5_avg": -0.71,
    "beat5_pct": 42.0,
-   "excess20_avg": -4.97,
+   "excess20_avg": -4.99,
    "excess20_med": -4.72,
    "beat20_pct": 30.0
   },
@@ -172,11 +172,11 @@
    "label": "先跌 >10%",
    "n": 631,
    "n5": 520,
-   "n20": 194,
+   "n20": 195,
    "excess5_avg": -0.46,
    "beat5_pct": 44.0,
-   "excess20_avg": -6.09,
-   "excess20_med": -6.06,
+   "excess20_avg": -6.12,
+   "excess20_med": -6.09,
    "beat20_pct": 29.0,
    "lo": null,
    "hi": -10
@@ -265,11 +265,11 @@
    "label": "熱門（≥15 次）",
    "n": 1335,
    "n5": 1174,
-   "n20": 836,
+   "n20": 837,
    "excess5_avg": -0.53,
    "beat5_pct": 42.0,
    "excess20_avg": -6.38,
-   "excess20_med": -5.29,
+   "excess20_med": -5.31,
    "beat20_pct": 32.0,
    "lo": 15,
    "hi": null
