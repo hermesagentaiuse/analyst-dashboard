@@ -1,30 +1,55 @@
 {
- "generated_at": "2026-12-09T20:23:01+08:00",
- "pending": 626,
- "needs_human": 0,
+ "generated_at": "2026-12-10T00:21:44+08:00",
+ "pending": 236,
+ "needs_human": 3,
  "by_status": {
-  "rejected": 1170,
-  "resolved": 1987,
-  "open": 626
+  "rejected": 1448,
+  "resolved": 2106,
+  "open": 239
  },
  "open_by_reason": {
-  "not_found": 136,
-  "name_mismatch": 17,
-  "ambiguous": 71,
-  "lookup_failed": 313,
+  "not_found": 114,
+  "name_mismatch": 7,
+  "ambiguous": 26,
+  "lookup_failed": 3,
   "legacy_negative": 89
  },
  "this_run": {
-  "resolved": 69,
-  "rejected": 233,
-  "still_open": 8,
+  "resolved": 20,
+  "rejected": 278,
+  "still_open": 10,
   "llm_labeled": 300,
   "llm_verdicts": {
-   "not_stock": 230,
-   "wrong_code": 25,
-   "stock": 45
+   "wrong_code": 19,
+   "stock": 11,
+   "not_stock": 270
   },
-  "mcp_calls": 2
+  "mcp_calls": 6
  },
- "needs_human_list": []
+ "needs_human_list": [
+  {
+   "code": "5649",
+   "channel": "gd1788",
+   "video_id": "UsiTwoaJQFs",
+   "date": "2026-09-10",
+   "reason": "not_found",
+   "snippet": "的健策 你看前一波 它是不是好公司 是 它絕對是好公司 但是你看好公司 有些時候籌碼不乾淨的時候 也會大跌 你看它這邊 5649跌到哪 營收穫利都非常好 但是還"
+  },
+  {
+   "code": "2334",
+   "channel": "gd1788",
+   "video_id": "1Y7JGpnXr2Q",
+   "date": "2026-10-27",
+   "reason": "not_found",
+   "snippet": " 今天的記憶體算是整個比較大型股裡頭 表現的算不錯了 至少還收紅 比起來我們來看一下哦 比如說你看今天是不漲6.52% 2334呢？ 2334 2344漲5.5"
+  },
+  {
+   "code": "3233",
+   "channel": "gd1788",
+   "video_id": "KznhWuQ3OcQ",
+   "date": "2026-10-28",
+   "reason": "not_found",
+   "snippet": "它橫盤整理 今天收高 突破了昨天的高點 我認為這就是一個 轉強的訊號 那既然鴻海都轉強的話 那你再看到3231緯創 哎 3233 哎 這是加百裕不是緯創啊 你看"
+  }
+ ]
 }
