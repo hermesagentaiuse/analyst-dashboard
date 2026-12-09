@@ -1,30 +1,29 @@
 {
- "generated_at": "2026-12-10T00:21:44+08:00",
- "pending": 236,
- "needs_human": 3,
+ "generated_at": "2026-12-10T02:19:33+08:00",
+ "pending": 8,
+ "needs_human": 5,
  "by_status": {
-  "rejected": 1448,
-  "resolved": 2106,
-  "open": 239
+  "rejected": 1669,
+  "resolved": 2117,
+  "open": 13
  },
  "open_by_reason": {
-  "not_found": 114,
-  "name_mismatch": 7,
-  "ambiguous": 26,
-  "lookup_failed": 3,
-  "legacy_negative": 89
+  "not_found": 10,
+  "name_mismatch": 1,
+  "lookup_failed": 1,
+  "ambiguous": 1
  },
  "this_run": {
-  "resolved": 20,
-  "rejected": 278,
+  "resolved": 11,
+  "rejected": 221,
   "still_open": 10,
-  "llm_labeled": 300,
+  "llm_labeled": 240,
   "llm_verdicts": {
-   "wrong_code": 19,
-   "stock": 11,
-   "not_stock": 270
+   "stock": 15,
+   "not_stock": 220,
+   "wrong_code": 5
   },
-  "mcp_calls": 6
+  "mcp_calls": 4
  },
  "needs_human_list": [
   {
@@ -50,6 +49,22 @@
    "date": "2026-10-28",
    "reason": "not_found",
    "snippet": "它橫盤整理 今天收高 突破了昨天的高點 我認為這就是一個 轉強的訊號 那既然鴻海都轉強的話 那你再看到3231緯創 哎 3233 哎 這是加百裕不是緯創啊 你看"
+  },
+  {
+   "code": "6132",
+   "channel": "we178",
+   "video_id": "UbWS0FqRAAg",
+   "date": "2026-11-03",
+   "reason": "not_found",
+   "snippet": "跌停板 差一點跌停板 2344華邦電跌停板2408南亞科也跌停板 8299的群聯也是一樣 甚至包含說6274的台耀跌停板6132聯貿差一點要跌停板 我說幾乎是無"
+  },
+  {
+   "code": "3177",
+   "channel": "we178",
+   "video_id": "XbuyHWC1oYM",
+   "date": "2026-11-06",
+   "reason": "not_found",
+   "snippet": "彈速度都會非常快 因為這些是鋼須 2383的台光電也是一樣 6274的台耀 這些都是鋼須甚至包含說 散熱模組 也是一樣 3177的雙紅 這些都是 把握機會因為我"
   }
  ]
 }
