@@ -1,29 +1,27 @@
 {
- "generated_at": "2026-12-10T02:19:33+08:00",
- "pending": 8,
- "needs_human": 5,
+ "generated_at": "2026-12-10T05:30:31+08:00",
+ "pending": 1,
+ "needs_human": 9,
  "by_status": {
-  "rejected": 1669,
-  "resolved": 2117,
-  "open": 13
+  "rejected": 1671,
+  "resolved": 2118,
+  "open": 10
  },
  "open_by_reason": {
-  "not_found": 10,
-  "name_mismatch": 1,
-  "lookup_failed": 1,
-  "ambiguous": 1
+  "not_found": 9,
+  "lookup_failed": 1
  },
  "this_run": {
-  "resolved": 11,
-  "rejected": 221,
-  "still_open": 10,
-  "llm_labeled": 240,
+  "resolved": 1,
+  "rejected": 2,
+  "still_open": 5,
+  "llm_labeled": 8,
   "llm_verdicts": {
-   "stock": 15,
-   "not_stock": 220,
-   "wrong_code": 5
+   "wrong_code": 2,
+   "stock": 4,
+   "not_stock": 2
   },
-  "mcp_calls": 4
+  "mcp_calls": 1
  },
  "needs_human_list": [
   {
@@ -65,6 +63,38 @@
    "date": "2026-11-06",
    "reason": "not_found",
    "snippet": "彈速度都會非常快 因為這些是鋼須 2383的台光電也是一樣 6274的台耀 這些都是鋼須甚至包含說 散熱模組 也是一樣 3177的雙紅 這些都是 把握機會因為我"
+  },
+  {
+   "code": "3536",
+   "channel": "we178",
+   "video_id": "4keV6UUfkgU",
+   "date": "2026-11-08",
+   "reason": "not_found",
+   "snippet": "覺得就是它原本就已經打7折了 現在就是越打越低了 像是說矽晶圓就是 6488的環球晶 6182的合晶 6483的中美晶 3536的台聖科 這一群它原本是即將從谷"
+  },
+  {
+   "code": "0063",
+   "channel": "we178",
+   "video_id": "WtfWttbJxjQ",
+   "date": "2026-11-10",
+   "reason": "not_found",
+   "snippet": "在上禮拜 5早上8點半 全台灣唯一中式直播解盤跟大家強調的 大盤跌到年線 如果說你要去做一個短線操作 不知道買什麼的話 0063EL他是一個好的標的 有沒有 連"
+  },
+  {
+   "code": "3453",
+   "channel": "s178",
+   "video_id": "UKjv57Bn-iQ",
+   "date": "2026-10-16",
+   "reason": "not_found",
+   "snippet": " 6770 帆宣 6196 不管你了 帆宣也不會很差 來看一下 3044 答案出來了 來吧 現實的你們 哲哲不管了 來 3453 Byebye"
+  },
+  {
+   "code": "2590",
+   "channel": "s178",
+   "video_id": "wUzygxh80RU",
+   "date": "2026-10-22",
+   "reason": "not_found",
+   "snippet": "00萬 要不要 要啊 這是真的 難做 我已經選績優股了 慢慢來 某種方面你看台積電 你不知道就買台積電嘛 2385 你看2590 也是200塊 也是20萬啊 財"
   }
  ]
 }
