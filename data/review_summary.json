@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-10T05:30:31+08:00",
- "pending": 1,
- "needs_human": 9,
+ "generated_at": "2026-12-10T08:15:32+08:00",
+ "pending": 0,
+ "needs_human": 10,
  "by_status": {
   "rejected": 1671,
-  "resolved": 2118,
+  "resolved": 2120,
   "open": 10
  },
  "open_by_reason": {
@@ -12,16 +12,14 @@
   "lookup_failed": 1
  },
  "this_run": {
-  "resolved": 1,
-  "rejected": 2,
-  "still_open": 5,
-  "llm_labeled": 8,
+  "resolved": 2,
+  "rejected": 0,
+  "still_open": 1,
+  "llm_labeled": 3,
   "llm_verdicts": {
-   "wrong_code": 2,
-   "stock": 4,
-   "not_stock": 2
+   "wrong_code": 3
   },
-  "mcp_calls": 1
+  "mcp_calls": 0
  },
  "needs_human_list": [
   {
@@ -95,6 +93,14 @@
    "date": "2026-10-22",
    "reason": "not_found",
    "snippet": "00萬 要不要 要啊 這是真的 難做 我已經選績優股了 慢慢來 某種方面你看台積電 你不知道就買台積電嘛 2385 你看2590 也是200塊 也是20萬啊 財"
+  },
+  {
+   "code": "3702",
+   "channel": "zhangzhen",
+   "video_id": "report",
+   "date": "2026-12-04",
+   "reason": "lookup_failed",
+   "snippet": "全年EPS估60、20倍＝1200 | 970，RSI 39.9，MA20/60之下，PE 17.4，殖利率8.96% 3702 星宸KY 「很紅？我早就賣了還"
   }
  ]
 }
