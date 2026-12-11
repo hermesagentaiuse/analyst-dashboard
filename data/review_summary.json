@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-11T05:30:44+08:00",
+ "generated_at": "2026-12-11T20:15:34+08:00",
  "pending": 0,
  "needs_human": 10,
  "by_status": {
-  "rejected": 1689,
+  "rejected": 1696,
   "resolved": 2120,
   "open": 10
  },
@@ -13,7 +13,7 @@
  },
  "this_run": {
   "resolved": 0,
-  "rejected": 5,
+  "rejected": 7,
   "still_open": 0,
   "llm_labeled": 3,
   "llm_verdicts": {
