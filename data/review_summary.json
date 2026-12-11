@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T02:16:00+08:00",
+ "generated_at": "2026-12-12T05:30:02+08:00",
  "pending": 0,
  "needs_human": 10,
  "by_status": {
@@ -13,13 +13,11 @@
  },
  "this_run": {
   "resolved": 0,
-  "rejected": 7,
+  "rejected": 0,
   "still_open": 0,
-  "llm_labeled": 6,
-  "llm_verdicts": {
-   "not_stock": 6
-  },
-  "mcp_calls": 1
+  "llm_labeled": 0,
+  "llm_verdicts": {},
+  "mcp_calls": 0
  },
  "needs_human_list": [
   {
