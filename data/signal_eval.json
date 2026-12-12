@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-11T21:30:26.839726+00:00",
+ "generated_at": "2026-12-12T08:16:05.167843+00:00",
  "benchmark": "0050",
  "entry": "提及隔一個交易日收盤進場（避免用到節目當下還不知道的價格）",
  "period": {
-  "start": "2026-09-13",
-  "end": "2026-12-11"
+  "start": "2026-09-14",
+  "end": "2026-12-12"
  },
  "bench_ret_pct": -19.41,
  "labeled": 2148,
  "all": {
   "n": 2148,
-  "n5": 1965,
-  "n20": 1443,
+  "n5": 1964,
+  "n20": 1442,
   "excess5_avg": -0.89,
   "beat5_pct": 41.0,
-  "excess20_avg": -7.51,
-  "excess20_med": -6.59,
+  "excess20_avg": -7.52,
+  "excess20_med": -6.62,
   "beat20_pct": 29.0
  },
  "by_stance": [
@@ -44,12 +44,12 @@
   {
    "label": "只是提到",
    "n": 715,
-   "n5": 610,
-   "n20": 430,
+   "n5": 609,
+   "n20": 429,
    "excess5_avg": -1.15,
-   "beat5_pct": 40.0,
-   "excess20_avg": -5.87,
-   "excess20_med": -4.37,
+   "beat5_pct": 41.0,
+   "excess20_avg": -5.88,
+   "excess20_med": -4.39,
    "beat20_pct": 37.0
   }
  ],
@@ -114,12 +114,12 @@
   {
    "label": "何基鼎",
    "n": 519,
-   "n5": 496,
-   "n20": 394,
-   "excess5_avg": -0.56,
+   "n5": 495,
+   "n20": 393,
+   "excess5_avg": -0.55,
    "beat5_pct": 43.0,
-   "excess20_avg": -4.93,
-   "excess20_med": -4.46,
+   "excess20_avg": -4.94,
+   "excess20_med": -4.56,
    "beat20_pct": 35.0
   },
   {
@@ -172,13 +172,13 @@
   },
   {
    "label": "先跌 0–10%",
-   "n": 549,
-   "n5": 509,
-   "n20": 403,
-   "excess5_avg": -1.29,
+   "n": 548,
+   "n5": 508,
+   "n20": 402,
+   "excess5_avg": -1.28,
    "beat5_pct": 44.0,
-   "excess20_avg": -5.45,
-   "excess20_med": -4.47,
+   "excess20_avg": -5.46,
+   "excess20_med": -4.53,
    "beat20_pct": 34.0,
    "lo": -10,
    "hi": 0
@@ -253,12 +253,12 @@
   {
    "label": "熱門（≥15 次）",
    "n": 1651,
-   "n5": 1499,
-   "n20": 1072,
-   "excess5_avg": -0.84,
+   "n5": 1498,
+   "n20": 1071,
+   "excess5_avg": -0.83,
    "beat5_pct": 41.0,
-   "excess20_avg": -7.4,
-   "excess20_med": -6.07,
+   "excess20_avg": -7.41,
+   "excess20_med": -6.08,
    "beat20_pct": 30.0,
    "lo": 15,
    "hi": null
