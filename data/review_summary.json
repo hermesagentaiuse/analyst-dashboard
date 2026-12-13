@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-13T05:30:28+08:00",
- "pending": 1,
- "needs_human": 10,
+ "generated_at": "2026-12-14T05:30:50+08:00",
+ "pending": 0,
+ "needs_human": 11,
  "by_status": {
   "rejected": 1708,
   "resolved": 2120,
@@ -99,6 +99,14 @@
    "date": "2026-12-04",
    "reason": "lookup_failed",
    "snippet": "全年EPS估60、20倍＝1200 | 970，RSI 39.9，MA20/60之下，PE 17.4，殖利率8.96% 3702 星宸KY 「很紅？我早就賣了還"
+  },
+  {
+   "code": "2000",
+   "channel": "we178",
+   "video_id": "A2pX8XtyXfY",
+   "date": "2026-12-12",
+   "reason": "not_found",
+   "snippet": "緣風險降溫的話 很多AI股甚至台股 都會慢慢地開始回升 不要說漲回前高 但至少漲到一個比較合理的價位吧 對吧 台積電跌到2000塊 本益比不到13倍 這個是不合"
   }
  ]
 }
