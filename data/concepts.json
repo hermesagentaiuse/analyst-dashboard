@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T15:43:15+00:00",
+ "generated_at": "2026-12-15T03:36:49+00:00",
  "stages": {
   "design": "設計",
   "equipment": "設備",
@@ -26307,6 +26307,608 @@
      }
     ]
    }
+  },
+  {
+   "id": "pqc",
+   "name": "後量子密碼（PQC）",
+   "name_en": "Post-quantum cryptography",
+   "desc": "量子電腦未來可破解現行 RSA／ECC 加密，各國要求在 2030–2035 年前把金鑰交換與數位簽章換成 NIST 標準的後量子演算法。一般企業不願為資安多付錢，真正先買單的是高階資料中心、電信商標案、金融與國防，這裡依這四個市場拆供應鏈。",
+   "root": {
+    "code": "pqc",
+    "name": "後量子密碼（PQC）",
+    "name_en": "Post-quantum cryptography migration",
+    "desc": "全網「換鎖」：從晶片信任根、HSM、網通設備到遷移服務都要支援 ML-KEM／ML-DSA 等 NIST 標準。",
+    "stage": "brand",
+    "tags": [
+     "value_up"
+    ],
+    "qty_label": null,
+    "children": [
+     {
+      "code": "pqc.dc",
+      "name": "高階資料中心",
+      "name_en": "Hyperscale data center",
+      "desc": "雲端與 AI 伺服器要求開機、韌體更新到網路傳輸全面換成抗量子簽章與金鑰交換。規格由 OCP Caliptra 與雲端大廠訂定，安全晶片一旦定案就跟著伺服器出貨，是 PQC 最先有量的市場。",
+      "stage": "module",
+      "tags": [
+       "value_up"
+      ],
+      "qty_label": null,
+      "children": [
+       {
+        "code": "pqc.dc.ip",
+        "name": "PQC 安全矽智財",
+        "name_en": "PQC security IP",
+        "desc": "把 ML-KEM、ML-DSA 等 NIST 標準演算法做成可直接放進晶片的電路與信任根模組，晶片設計時就要決定，之後無法更換。",
+        "stage": "design",
+        "tags": [
+         "bottleneck",
+         "shared"
+        ],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "3529",
+          "name": "力旺",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "子公司熵碼 PUFpqc 通過 NIST CAVP（ML-KEM、ML-DSA，2026/1 再加 SLH-DSA、LMS），已導入伺服器管理晶片與 HPC 設計；2026、2027 年定案晶片預計 2028–2030 年量產",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "力旺(3529) 後量子布局有時間差！2026、2027 年定案晶片，營收貢獻要等到何時？",
+           "url": "https://uanalyze.com.tw/articles/4839559550",
+           "date": "2026-11-14"
+          }
+         },
+         {
+          "code": "6533",
+          "name": "晶心科",
+          "market": "TW",
+          "listed": "上市",
+          "role": "提供 RISC-V 處理器核心給後量子安全晶片使用",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼（PQC）是什麼？台股誰在「換鎖」這一段｜全網換鎖 01（資本雷達）",
+           "url": "https://vocus.cc/article/6b1d6b71fd897800016cb0c9",
+           "date": "2026-12"
+          }
+         },
+         {
+          "code": "RMBS",
+          "name": "Rambus",
+          "market": "US",
+          "listed": "海外",
+          "role": "支援 PQC 的安全矽智財，鎖定資料中心與 AI 晶片",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "力旺、信驊布局後量子密碼學（PQC） 搶攻伺服器晶片商機",
+           "url": "https://uanalyze.com.tw/articles/7483562849",
+           "date": "2026-12-08"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.dc.rot",
+        "name": "伺服器信任根與管理晶片",
+        "name_en": "Root-of-trust / BMC security chip",
+        "desc": "伺服器上負責安全開機、驗證韌體的獨立晶片（BMC、EC、信任根），每台伺服器都要一顆，是資料中心 PQC 最直接的硬體出口。",
+        "stage": "component",
+        "tags": [
+         "bottleneck",
+         "value_up"
+        ],
+        "qty_label": "×1-2/台",
+        "children": [],
+        "suppliers": [
+         {
+          "code": "5274",
+          "name": "信驊",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "AST1080 平台信任根晶片採 Caliptra 2.x，支援 ML-KEM、ML-DSA，保護伺服器開機與韌體；量產時程各報導說法不一",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "力旺、信驊布局後量子密碼學（PQC） 搶攻伺服器晶片商機",
+           "url": "https://uanalyze.com.tw/articles/7483562849",
+           "date": "2026-12-08"
+          }
+         },
+         {
+          "code": "2379",
+          "name": "瑞昱",
+          "market": "TW",
+          "listed": "上市",
+          "role": "嵌入式控制器 RTS5916 與硬體信任根 RealSecuriTEE 2.0 通過 NIST 演算法驗證，未見出貨資訊",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         },
+         {
+          "code": "4919",
+          "name": "新唐",
+          "market": "TW",
+          "listed": "上市",
+          "role": "2026/11/04 取得 ML-KEM、ML-DSA 硬體實作 NIST CAVP 驗證，伺服器管理控制晶片 NPCX 系列，尚未公布對應產品",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.dc.flash",
+        "name": "安全快閃記憶體與韌體簽章",
+        "name_en": "Secure flash & firmware signing",
+        "desc": "存放開機韌體的快閃記憶體與 BIOS 韌體本身，要能驗證抗量子簽章後才允許更新。",
+        "stage": "component",
+        "tags": [
+         "shared"
+        ],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "2344",
+          "name": "華邦電",
+          "market": "TW",
+          "listed": "上市",
+          "role": "W77Q 安全快閃記憶體支援 LMS 抗量子簽章，保護遠端韌體更新",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         },
+         {
+          "code": "6231",
+          "name": "系微",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "BIOS／UEFI 韌體產品已整合後量子簽章",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼（PQC）是什麼？台股誰在「換鎖」這一段｜全網換鎖 01（資本雷達）",
+           "url": "https://vocus.cc/article/6b1d6b71fd897800016cb0c9",
+           "date": "2026-12"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.dc.switch",
+        "name": "資料中心交換器",
+        "name_en": "Data center switch",
+        "desc": "AI 資料中心高階交換器整合 PQC 韌體與硬體安全規格，隨 CNSA 2.0 時程換機。",
+        "stage": "assembly",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "2345",
+          "name": "智邦",
+          "market": "TW",
+          "listed": "上市",
+          "role": "AI 資料中心高階交換器整合 PQC 韌體與硬體安全規格（TrendForce）",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "網通廠攻後量子密碼（經濟日報，引 TrendForce）",
+           "url": "https://money.udn.com/money/story/5607/9939756",
+           "date": "2026-12-14"
+          }
+         }
+        ]
+       }
+      ],
+      "suppliers": []
+     },
+     {
+      "code": "pqc.telecom",
+      "name": "電信商標案",
+      "name_en": "Telecom operator tenders",
+      "desc": "電信商汰換寬頻閘道器、5G 用戶端與企業網路設備時，把 IPsec／TLS 抗量子化寫進標案規格；設備由少數台系網通廠承接，換機帶動單價提高。",
+      "stage": "module",
+      "tags": [
+       "value_up"
+      ],
+      "qty_label": null,
+      "children": [
+       {
+        "code": "pqc.telecom.cpe",
+        "name": "寬頻與 5G 用戶端設備",
+        "name_en": "Broadband gateway / 5G CPE",
+        "desc": "家用與企業寬頻閘道器、PON、5G CPE 與無線 AP，電信商依標案規格大量採購。",
+        "stage": "assembly",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "5388",
+          "name": "中磊",
+          "market": "TW",
+          "listed": "上市",
+          "role": "家用及企業寬頻閘道器 PQC 產品線，導入 IPsec、TLS 與硬體信任鏈，鎖定電信商終端汰換",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "美加速後量子密碼新規範 帶動網通設備換機潮（自由財經）",
+           "url": "https://ec.ltn.com.tw/article/paper/1782271",
+           "date": "2026-12-15"
+          }
+         },
+         {
+          "code": "6285",
+          "name": "啟碁",
+          "market": "TW",
+          "listed": "上市",
+          "role": "PQC 企業無線 AP 與 5G 用戶端設備，與策略夥伴推動後量子加密模組",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "網通廠攻後量子密碼（經濟日報，引 TrendForce）",
+           "url": "https://money.udn.com/money/story/5607/9939756",
+           "date": "2026-12-14"
+          }
+         },
+         {
+          "code": "6526",
+          "name": "達發",
+          "market": "TW",
+          "listed": "上市",
+          "role": "50G-PON 網路閘道器處理器平台支援後量子密碼，演算法與出貨時程未公開",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.telecom.sdwan",
+        "name": "企業 SD-WAN 與網安設備",
+        "name_en": "Enterprise SD-WAN appliance",
+        "desc": "企業分支互連與網安硬體平台，PQC 版本單價明顯較高。",
+        "stage": "assembly",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "6245",
+          "name": "立端",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "後量子版 SD-WAN 設備，售價高約 130%–150%，公司稱需求開始起來",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.telecom.operator",
+        "name": "電信業者 PKI 與網站遷移",
+        "name_en": "Operator PKI migration",
+        "desc": "電信商本身的憑證、網站與 HSM 系統換成 PQC，也是政府與企業客戶遷移的承包商。",
+        "stage": "brand",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "2412",
+          "name": "中華電",
+          "market": "TW",
+          "listed": "上市",
+          "role": "研究院完成符合 NIST 標準的 PQC 演算法實作，用於 PKI、數位憑證與 HSM；主要對外網站已完成 PQC 加密升級",
+          "relationship": "brand",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "後量子資安夯 普鴻、創泓等卡位（工商時報）",
+           "url": "https://www.ctee.com.tw/news/20261204700082-439901",
+           "date": "2026-12-04"
+          }
+         }
+        ]
+       }
+      ],
+      "suppliers": []
+     },
+     {
+      "code": "pqc.finance",
+      "name": "金融業",
+      "name_en": "Banking & payments",
+      "desc": "金融業資料保存期長，最怕「先截收、後解密」。金管會已發布 PQC 遷移指引（目前無罰則），銀行先盤點密碼資產，再換 HSM、憑證與簽章系統。",
+      "stage": "module",
+      "tags": [],
+      "qty_label": null,
+      "children": [
+       {
+        "code": "pqc.finance.hsm",
+        "name": "硬體安全模組與加密卡",
+        "name_en": "HSM / crypto card",
+        "desc": "保管銀行私鑰、執行簽章與加解密的專用硬體，必須通過 FIPS 140-3 等認證，換成 PQC 版本是金融遷移的核心採購。",
+        "stage": "component",
+        "tags": [
+         "bottleneck"
+        ],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "6590",
+          "name": "普鴻",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "自研 13 項密碼演算法通過 NIST CAVP，推出 PQC-6000 後量子加解密卡／HSM；已有 4–5 家非金融業客戶下單，目標 2028 年 PQC 相關產品貢獻一半獲利",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "《資服股》普鴻PQC產品啟動商轉 拚2028年貢獻半數獲利（工商時報）",
+           "url": "https://www.ctee.com.tw/news/20261029701467-430201",
+           "date": "2026-10-29"
+          }
+         },
+         {
+          "code": "2412",
+          "name": "中華電",
+          "market": "TW",
+          "listed": "上市",
+          "role": "研究院 HiPKI SafGuard 2000 PQC 函式庫，供 HSM 執行 PQC 運算",
+          "relationship": "design",
+          "confidence": "inferred",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼(PQC)10檔（CMoney 股市爆料同學會，散戶論壇）",
+           "url": "https://www.cmoney.tw/forum/article/191031361",
+           "date": "2026-12"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.finance.pki",
+        "name": "憑證、簽章與無密碼登入",
+        "name_en": "PKI & signing",
+        "desc": "網銀登入、交易簽章與憑證系統改用抗量子簽章。",
+        "stage": "module",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "8272",
+          "name": "全景軟體",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "結合憑證、HSM 與金鑰管理提供 PQC 導入方案，後量子簽章已整合進無密碼登入並完成測試，未揭露訂單",
+          "relationship": "design",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "台股資安概念股｜3 家台廠後量子密碼布局到哪了？（口袋學堂）",
+           "url": "https://www.pocket.tw/school/articles/article-mxcr31ib/",
+           "date": "2026-12-07"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.finance.migration",
+        "name": "PQC 遷移服務與 WAF",
+        "name_en": "Migration services & WAF",
+        "desc": "協助金融與政府客戶盤點密碼資產、規劃遷移，並提供支援 PQC 的網站防火牆。",
+        "stage": "brand",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "7765",
+          "name": "中華資安",
+          "market": "TW",
+          "listed": "上市",
+          "role": "PQC 遷移服務與支援 PQC 的 WAF，2026/12 起推動、2027 年 Q1 開始服務專案；公司稱需求仍在初期",
+          "relationship": "brand",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "中華資安佈局PQC領域，估明年Q1開始服務（MoneyDJ）",
+           "url": "https://tw.stock.yahoo.com/news/%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E4%BD%88%E5%B1%80pqc%E9%A0%98%E5%9F%9F-%E4%BC%B0%E6%98%8E%E5%B9%B4q1%E9%96%8B%E5%A7%8B%E6%9C%8D%E5%8B%99-030000630.html",
+           "date": "2026-11-16"
+          }
+         },
+         {
+          "code": "7714",
+          "name": "創泓科技",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "聚焦金融業 PQC 合規與系統升級，未見自有產品或驗證",
+          "relationship": "brand",
+          "confidence": "inferred",
+          "primary": false,
+          "source": {
+           "title": "後量子資安夯 普鴻、創泓等卡位（工商時報）",
+           "url": "https://www.ctee.com.tw/news/20261204700082-439901",
+           "date": "2026-12-04"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.finance.payment",
+        "name": "支付終端",
+        "name_en": "Payment terminal",
+        "desc": "刷卡與無人值守支付終端需通過 PCI PTS 認證，新版納入 PQC。",
+        "stage": "assembly",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "5490",
+          "name": "同亨",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "AT-100U 無人值守支付終端完成 PCI PTS 6.0 增量評估，納入 PQC 支援（僅論壇整理，待公司資料確認）",
+          "relationship": "assembly",
+          "confidence": "inferred",
+          "primary": false,
+          "source": {
+           "title": "後量子密碼(PQC)10檔（CMoney 股市爆料同學會，散戶論壇）",
+           "url": "https://www.cmoney.tw/forum/article/191031361",
+           "date": "2026-12"
+          }
+         }
+        ]
+       }
+      ],
+      "suppliers": []
+     },
+     {
+      "code": "pqc.defense",
+      "name": "國防與政府",
+      "name_en": "Defense & government",
+      "desc": "美國 NSA CNSA 2.0 要求國家安全系統限期改用 PQC，國防、公部門與關鍵基礎設施願意為國產、可驗證的加密設備付溢價，是最不在乎價格的市場。",
+      "stage": "module",
+      "tags": [
+       "value_up"
+      ],
+      "qty_label": null,
+      "children": [
+       {
+        "code": "pqc.defense.encryptor",
+        "name": "網路保密器與安全閘道",
+        "name_en": "Network encryptor & secure gateway",
+        "desc": "國防與公部門專網用的硬體加密器、單向閘道與工業級資安閘道。",
+        "stage": "assembly",
+        "tags": [],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "3704",
+          "name": "合勤控",
+          "market": "TW",
+          "listed": "上市",
+          "role": "子公司勤晁推出高速後量子保密器與單向閘道器，鎖定國防軍工、公部門與半導體供應鏈，未揭露訂單",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "後量子密碼成顯學 合勤控、普萊德早已卡位（經濟日報）",
+           "url": "https://money.udn.com/money/story/5612/9923846",
+           "date": "2026-12-07"
+          }
+         },
+         {
+          "code": "6263",
+          "name": "普萊德",
+          "market": "TW",
+          "listed": "上櫃",
+          "role": "工業級 PQC 資安閘道器與 FIDO2 金鑰，鎖定政府、軍事與關鍵基礎設施，爭取歐美軍規採購",
+          "relationship": "assembly",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "後量子密碼成顯學 合勤控、普萊德早已卡位（經濟日報）",
+           "url": "https://money.udn.com/money/story/5612/9923846",
+           "date": "2026-12-07"
+          }
+         }
+        ]
+       },
+       {
+        "code": "pqc.defense.chip",
+        "name": "國產 PQC 安全晶片",
+        "name_en": "Domestic PQC security chip",
+        "desc": "國防與政府偏好國產、可稽核的密碼晶片，用於 HSM、通訊與物聯網設備。",
+        "stage": "component",
+        "tags": [
+         "bottleneck"
+        ],
+        "qty_label": null,
+        "children": [],
+        "suppliers": [
+         {
+          "code": "7913",
+          "name": "通寶半導體",
+          "market": "TW",
+          "listed": "興櫃",
+          "role": "加密實作通過 NIST CAVP，安全晶片已有國際客戶導入，新產品 2027 年起量產",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": true,
+          "source": {
+           "title": "後量子密碼概念股有哪些？5大環節拆解，力旺、普鴻等11檔概念股一次看（數位時代）",
+           "url": "https://www.bnext.com.tw/article/93373/post-quantum-cryptography-pqc-concept-stocks-taiwan",
+           "date": "2026-12-07"
+          }
+         },
+         {
+          "code": null,
+          "name": "匯智安全科技",
+          "market": "TW",
+          "listed": "未上市",
+          "role": "與工研院發表國內首款支援三項 NIST PQC 標準的通用型安全晶片，已有台灣訂單",
+          "relationship": "supplier",
+          "confidence": "reported",
+          "primary": false,
+          "source": {
+           "title": "首顆國產PQC晶片問世 支援3項國際標準加速後量子資安供應鏈發展（工商時報）",
+           "url": "https://www.ctee.com.tw/news/20260903701589-430104",
+           "date": "2026-09-03"
+          }
+         }
+        ]
+       }
+      ],
+      "suppliers": []
+     }
+    ],
+    "suppliers": []
+   }
   }
  ],
  "themes": [
@@ -27007,6 +27609,39 @@
     "rocket.ground.pad",
     "rocket.ground.test",
     "rocket.ground.tracking"
+   ]
+  },
+  {
+   "id": "pqc-root-of-trust",
+   "name": "PQC 晶片信任根",
+   "desc": "安全 IP 與信任根晶片在設計時就定案、跟著每台伺服器出貨，是 PQC 最早有量也最難替換的環節；營收多在 2028 年後才放量。",
+   "nodes": [
+    "pqc.dc.ip",
+    "pqc.dc.rot",
+    "pqc.dc.flash",
+    "pqc.defense.chip"
+   ]
+  },
+  {
+   "id": "pqc-network-refresh",
+   "name": "CNSA 2.0 網通換機",
+   "desc": "NSA 加速 PQC 時程，資料中心交換器、電信 CPE、SD-WAN 與國防閘道換成 PQC 版本，單價與毛利提高。",
+   "nodes": [
+    "pqc.dc.switch",
+    "pqc.telecom.cpe",
+    "pqc.telecom.sdwan",
+    "pqc.defense.encryptor"
+   ]
+  },
+  {
+   "id": "pqc-hsm-compliance",
+   "name": "金融與政府合規遷移",
+   "desc": "金融與政府先盤點密碼資產，再換 HSM、憑證與簽章系統；法規目前多無罰則，進度看主管機關時程。",
+   "nodes": [
+    "pqc.finance.hsm",
+    "pqc.finance.pki",
+    "pqc.finance.migration",
+    "pqc.telecom.operator"
    ]
   }
  ],
@@ -27979,6 +28614,11 @@
     "product": "ev",
     "node": "ev.cockpit.memory",
     "role": "車用 NOR Flash 與利基型 DRAM"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.flash",
+    "role": "W77Q 安全快閃記憶體支援 LMS 抗量子簽章，保護遠端韌體更新"
    }
   ],
   "2345": [
@@ -27996,6 +28636,11 @@
     "product": "drone",
     "node": "drone.fc.board",
     "role": "獲經濟部補助自主開發低成本高效能飛控板與長距遙控無線模組"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.switch",
+    "role": "AI 資料中心高階交換器整合 PQC 韌體與硬體安全規格（TrendForce）"
    }
   ],
   "2352": [
@@ -28145,6 +28790,11 @@
     "product": "ev",
     "node": "ev.cockpit.network",
     "role": "車用乙太網路晶片"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.rot",
+    "role": "嵌入式控制器 RTS5916 與硬體信任根 RealSecuriTEE 2.0 通過 NIST 演算法驗證，未見出貨資訊"
    }
   ],
   "2382": [
@@ -28218,6 +28868,16 @@
     "product": "leo",
     "node": "leo.ground.gateway.site",
     "role": "OneWeb 低軌與 SES 中軌在台營運夥伴，建置地面站"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.telecom.operator",
+    "role": "研究院完成符合 NIST 標準的 PQC 演算法實作，用於 PKI、數位憑證與 HSM；主要對外網站已完成 PQC 加密升級"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.finance.hsm",
+    "role": "研究院 HiPKI SafGuard 2000 PQC 函式庫，供 HSM 執行 PQC 運算"
    }
   ],
   "2417": [
@@ -29018,6 +29678,11 @@
     "product": "cowos",
     "node": "cowos.design.ip",
     "role": "OTP／PUF 安全記憶體 IP 已用於先進製程與 AI 伺服器元件；是否用於特定 CoWoS 晶片未經證實"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.ip",
+    "role": "子公司熵碼 PUFpqc 通過 NIST CAVP（ML-KEM、ML-DSA，2026/1 再加 SLH-DSA、LMS），已導入伺服器管理晶片與 HPC 設計；2026、2027 年定案晶片預計 2028–2030 年量產"
    }
   ],
   "3533": [
@@ -29189,6 +29854,11 @@
     "product": "drone",
     "node": "drone.cuas.system",
     "role": "推出無人機防禦系統"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.defense.encryptor",
+    "role": "子公司勤晁推出高速後量子保密器與單向閘道器，鎖定國防軍工、公部門與半導體供應鏈，未揭露訂單"
    }
   ],
   "3707": [
@@ -29397,6 +30067,11 @@
     "product": "drone",
     "node": "drone.fc.mcu",
     "role": "MCU 大廠，被列為飛控用 MCU 概念股；未查到具名無人機客戶"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.rot",
+    "role": "2026/11/04 取得 ML-KEM、ML-DSA 硬體實作 NIST CAVP 驗證，伺服器管理控制晶片 NPCX 系列，尚未公布對應產品"
    }
   ],
   "4931": [
@@ -29558,6 +30233,11 @@
     "product": "ai-rack",
     "node": "rack.compute.board.bmc",
     "role": "全球 BMC 市占約七成；公司稱 GB200 NVL72 每櫃用 87 顆 BMC"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.dc.rot",
+    "role": "AST1080 平台信任根晶片採 Caliptra 2.x，支援 ML-KEM、ML-DSA，保護伺服器開機與韌體；量產時程各報導說法不一"
    }
   ],
   "5289": [
@@ -29591,6 +30271,11 @@
     "product": "leo",
     "node": "leo.terminal.router",
     "role": "網通代工，被市場列入低軌衛星族群"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.telecom.cpe",
+    "role": "家用及企業寬頻閘道器 PQC 產品線，導入 IPsec、TLS 與硬體信任鏈，鎖定電信商終端汰換"
    }
   ],
   "5392": [
@@ -29619,6 +30304,13 @@
     "product": "drone",
     "node": "drone.comm.datalink",
     "role": "影像擷取卡與影像處理模組，被列為概念股；未查到無人機客戶"
+   }
+  ],
+  "5490": [
+   {
+    "product": "pqc",
+    "node": "pqc.finance.payment",
+    "role": "AT-100U 無人值守支付終端完成 PCI PTS 6.0 增量評估，納入 PQC 支援（僅論壇整理，待公司資料確認）"
    }
   ],
   "5498": [
@@ -29764,6 +30456,13 @@
     "role": "報導稱輝達獨家導入其 CPO 測試設備，CPO 探針卡亦採用"
    }
   ],
+  "6231": [
+   {
+    "product": "pqc",
+    "node": "pqc.dc.flash",
+    "role": "BIOS／UEFI 韌體產品已整合後量子簽章"
+   }
+  ],
   "6239": [
    {
     "product": "cowos",
@@ -29783,6 +30482,20 @@
     "product": "leo",
     "node": "leo.sat.bus.solar.cell",
     "role": "太陽能電池廠，報導稱對接 OneWeb"
+   }
+  ],
+  "6245": [
+   {
+    "product": "pqc",
+    "node": "pqc.telecom.sdwan",
+    "role": "後量子版 SD-WAN 設備，售價高約 130%–150%，公司稱需求開始起來"
+   }
+  ],
+  "6263": [
+   {
+    "product": "pqc",
+    "node": "pqc.defense.encryptor",
+    "role": "工業級 PQC 資安閘道器與 FIDO2 金鑰，鎖定政府、軍事與關鍵基礎設施，爭取歐美軍規採購"
    }
   ],
   "6269": [
@@ -29887,6 +30600,11 @@
     "product": "ev",
     "node": "ev.cockpit.network",
     "role": "車聯網通訊模組與車用雷達"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.telecom.cpe",
+    "role": "PQC 企業無線 AP 與 5G 用戶端設備，與策略夥伴推動後量子加密模組"
    }
   ],
   "6290": [
@@ -30023,6 +30741,18 @@
     "product": "drone",
     "node": "drone.comm.gnss",
     "role": "GPS 定位晶片廠，被列為無人機導航概念股；未查到具名無人機客戶"
+   },
+   {
+    "product": "pqc",
+    "node": "pqc.telecom.cpe",
+    "role": "50G-PON 網路閘道器處理器平台支援後量子密碼，演算法與出貨時程未公開"
+   }
+  ],
+  "6533": [
+   {
+    "product": "pqc",
+    "node": "pqc.dc.ip",
+    "role": "提供 RISC-V 處理器核心給後量子安全晶片使用"
    }
   ],
   "6579": [
@@ -30037,6 +30767,13 @@
     "product": "ai-rack",
     "node": "rack.frame.rail",
     "role": "列入 NVIDIA 滑軌供應鏈，爭取第二供應商"
+   }
+  ],
+  "6590": [
+   {
+    "product": "pqc",
+    "node": "pqc.finance.hsm",
+    "role": "自研 13 項密碼演算法通過 NIST CAVP，推出 PQC-6000 後量子加解密卡／HSM；已有 4–5 家非金融業客戶下單，目標 2028 年 PQC 相關產品貢獻一半獲利"
    }
   ],
   "6605": [
@@ -30202,6 +30939,13 @@
     "role": "馬達與電調一起賣的整合動力模組"
    }
   ],
+  "7714": [
+   {
+    "product": "pqc",
+    "node": "pqc.finance.migration",
+    "role": "聚焦金融業 PQC 合規與系統升級，未見自有產品或驗證"
+   }
+  ],
   "7717": [
    {
     "product": "leo",
@@ -30221,6 +30965,13 @@
     "product": "cowos",
     "node": "cowos.equip.thermal",
     "role": "高壓除泡（VTS）與翹曲抑制設備，已打入 CoWoS、Chiplet、HBM 供應鏈"
+   }
+  ],
+  "7765": [
+   {
+    "product": "pqc",
+    "node": "pqc.finance.migration",
+    "role": "PQC 遷移服務與支援 PQC 的 WAF，2026/12 起推動、2027 年 Q1 開始服務專案；公司稱需求仍在初期"
    }
   ],
   "7769": [
@@ -30259,6 +31010,13 @@
     "product": "rocket",
     "node": "rocket.ground.taiwan",
     "role": "TASA 自製火箭結構體供應商之一（高壓氣瓶）"
+   }
+  ],
+  "7913": [
+   {
+    "product": "pqc",
+    "node": "pqc.defense.chip",
+    "role": "加密實作通過 NIST CAVP，安全晶片已有國際客戶導入，新產品 2027 年起量產"
    }
   ],
   "7915": [
@@ -30387,6 +31145,13 @@
     "product": "ev",
     "node": "ev.edrive.inverter.module",
     "role": "車用整流二極體與功率模組封裝，布局 SiC 模組"
+   }
+  ],
+  "8272": [
+   {
+    "product": "pqc",
+    "node": "pqc.finance.pki",
+    "role": "結合憑證、HSM 與金鑰管理提供 PQC 導入方案，後量子簽章已整合進無密碼登入並完成測試，未揭露訂單"
    }
   ],
   "8289": [
@@ -32105,6 +32870,13 @@
     "role": "Neutron 用 3D 列印 Archimedes 甲烷引擎"
    }
   ],
+  "US:RMBS": [
+   {
+    "product": "pqc",
+    "node": "pqc.dc.ip",
+    "role": "支援 PQC 的安全矽智財，鎖定資料中心與 AI 晶片"
+   }
+  ],
   "US:ROG": [
    {
     "product": "leo",
@@ -32260,8 +33032,8 @@
  },
  "verify": {
   "skipped": false,
-  "tw_suppliers": 574,
-  "source": "both",
+  "tw_suppliers": 596,
+  "source": "openlist",
   "openlist": {
    "twse_company": "cache",
    "tpex_company": "cache",
@@ -32269,10 +33041,10 @@
    "twse_daily": "cache",
    "tpex_daily": "cache"
   },
-  "found_openlist": 280,
-  "codes_checked": 280,
-  "codes_found": 280,
+  "found_openlist": 290,
+  "codes_checked": 290,
+  "codes_found": 290,
   "warnings": 14,
-  "at": "2026-12-14T21:45:01+00:00"
+  "at": "2026-12-15T03:36:49+00:00"
  }
 }
