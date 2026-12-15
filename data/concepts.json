@@ -33033,7 +33033,7 @@
  "verify": {
   "skipped": false,
   "tw_suppliers": 596,
-  "source": "openlist",
+  "source": "both",
   "openlist": {
    "twse_company": "cache",
    "tpex_company": "cache",
@@ -33045,6 +33045,6 @@
   "codes_checked": 290,
   "codes_found": 290,
   "warnings": 14,
-  "at": "2026-12-15T03:36:49+00:00"
+  "at": "2026-12-15T13:17:19+00:00"
  }
 }
