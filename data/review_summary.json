@@ -1,22 +1,24 @@
 {
- "generated_at": "2026-12-18T20:15:16+08:00",
- "pending": 1,
+ "generated_at": "2026-12-19T00:15:43+08:00",
+ "pending": 0,
  "needs_human": 11,
  "by_status": {
-  "rejected": 1825,
+  "rejected": 1834,
   "resolved": 2129,
-  "open": 12
+  "open": 11
  },
  "open_by_reason": {
-  "not_found": 11,
+  "not_found": 10,
   "lookup_failed": 1
  },
  "this_run": {
   "resolved": 0,
-  "rejected": 5,
-  "still_open": 1,
-  "llm_labeled": 0,
-  "llm_verdicts": {},
+  "rejected": 9,
+  "still_open": 0,
+  "llm_labeled": 7,
+  "llm_verdicts": {
+   "not_stock": 7
+  },
   "mcp_calls": 1
  },
  "needs_human_list": [
