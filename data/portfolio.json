@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T20:01:33.681764+08:00",
- "report_date": "2026-12-19",
+ "generated_at": "2026-12-20T20:02:01.540728+08:00",
+ "report_date": "2026-12-20",
  "count": 6,
  "dates": [
   "2026-10-16",
@@ -65,7 +65,8 @@
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
  "stocks": [
   {
@@ -91,7 +92,7 @@
    "pe": 31.53,
    "pb": 8.57,
    "divyield": 1.1,
-   "ret_90d_pct": -40.0,
+   "ret_90d_pct": -39.48,
    "max_dd_pct": -56.1,
    "pos_in_range_pct": 13.0,
    "hi90": 2050.0,
@@ -124,7 +125,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -26.0,
+    "diff_90d_pct": -25.5,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -226,7 +227,7 @@
    "fund": {
     "code": "2308",
     "name": "台達電",
-    "checked_at": "2026-12-19T12:01:08Z",
+    "checked_at": "2026-12-20T12:01:34Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -345,13 +346,13 @@
    "pe": 32.76,
    "pb": 5.85,
    "divyield": 0.31,
-   "ret_90d_pct": -41.66,
+   "ret_90d_pct": -41.12,
    "max_dd_pct": -59.5,
    "pos_in_range_pct": 12.0,
    "hi90": 1325.0,
    "lo90": 537.0,
    "heat": {
-    "mentions_30d": 41,
+    "mentions_30d": 39,
     "mentions_90d": 80,
     "channels_30d": [
      "何基鼎",
@@ -378,7 +379,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -27.7,
+    "diff_90d_pct": -27.1,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -480,7 +481,7 @@
    "fund": {
     "code": "3037",
     "name": "欣興",
-    "checked_at": "2026-12-19T12:01:08Z",
+    "checked_at": "2026-12-20T12:01:34Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -605,7 +606,7 @@
    "pe": 14.11,
    "pb": 4.97,
    "divyield": 10.26,
-   "ret_90d_pct": -23.56,
+   "ret_90d_pct": -24.1,
    "max_dd_pct": -49.2,
    "pos_in_range_pct": 21.0,
    "hi90": 2610.0,
@@ -635,8 +636,8 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -9.6,
-    "label": "相對弱勢"
+    "diff_90d_pct": -10.1,
+    "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
     "stop_short": {
@@ -737,7 +738,7 @@
    "fund": {
     "code": "6669",
     "name": "緯穎",
-    "checked_at": "2026-12-19T12:01:08Z",
+    "checked_at": "2026-12-20T12:01:34Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -844,7 +845,7 @@
    "pe": 40.3,
    "pb": 20.27,
    "divyield": 1.94,
-   "ret_90d_pct": -14.66,
+   "ret_90d_pct": -13.34,
    "max_dd_pct": -45.3,
    "pos_in_range_pct": 56.0,
    "hi90": 770.0,
@@ -864,7 +865,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -0.7,
+    "diff_90d_pct": 0.7,
     "label": "與大盤同步"
    },
    "levels": {
@@ -976,7 +977,7 @@
    "fund": {
     "code": "1519",
     "name": "華城",
-    "checked_at": "2026-12-19T12:01:08Z",
+    "checked_at": "2026-12-20T12:01:34Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -1095,7 +1096,7 @@
    "pe": null,
    "pb": null,
    "divyield": null,
-   "ret_90d_pct": -27.47,
+   "ret_90d_pct": -29.51,
    "max_dd_pct": -40.4,
    "pos_in_range_pct": 21.0,
    "hi90": 2215.0,
@@ -1128,7 +1129,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -13.5,
+    "diff_90d_pct": -15.5,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -1236,7 +1237,7 @@
    "fund": {
     "code": "8299",
     "name": "群聯",
-    "checked_at": "2026-12-19T12:01:08Z",
+    "checked_at": "2026-12-20T12:01:36Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -1360,7 +1361,7 @@
    "pe": 12.19,
    "pb": 7.6,
    "divyield": 4.41,
-   "ret_90d_pct": -14.43,
+   "ret_90d_pct": -14.84,
    "max_dd_pct": -38.8,
    "pos_in_range_pct": 17.0,
    "hi90": 1335.0,
@@ -1372,7 +1373,7 @@
     "recent": []
    },
    "rel_strength": {
-    "diff_90d_pct": -0.4,
+    "diff_90d_pct": -0.8,
     "label": "與大盤同步"
    },
    "levels": {
@@ -1474,7 +1475,7 @@
    "fund": {
     "code": "2404",
     "name": "漢唐",
-    "checked_at": "2026-12-19T12:01:20Z",
+    "checked_at": "2026-12-20T12:01:50Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
