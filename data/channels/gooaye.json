@@ -2,7 +2,7 @@
  "id": "gooaye",
  "name": "Gooaye 股癌",
  "color": "#f5a524",
- "generated_at": "2026-12-22T12:21:31.360935+00:00",
+ "generated_at": "2026-12-22T12:36:44.088577+00:00",
  "report_date": "2026-12-16",
  "report_title": "傳奇投資大師委員會報告 — Gooaye 股癌 EP723",
  "codes": [
@@ -40,11 +40,10 @@
    "macd_golden": true,
    "volratio": 0.89,
    "sample_days": 140,
-   "chg_period": 4.57,
+   "chg_3mo_pct": -19.56,
    "price": 90.45,
    "rsi14": 46.14,
    "vol5_vs_vol20": 0.89,
-   "chg_3mo_pct": 4.57,
    "pos_52wk_pct": null
   },
   {
@@ -70,14 +69,13 @@
    "macd_golden": true,
    "volratio": 0.93,
    "sample_days": 140,
-   "chg_period": 6.19,
+   "chg_3mo_pct": -13.92,
    "pe": 21.83,
    "divyield": 1.03,
    "pb": 7.95,
    "price": 2145.0,
    "rsi14": 48.79,
    "vol5_vs_vol20": 0.93,
-   "chg_3mo_pct": 6.19,
    "pos_52wk_pct": null
   },
   {
@@ -103,14 +101,13 @@
    "macd_golden": true,
    "volratio": 0.58,
    "sample_days": 140,
-   "chg_period": -0.58,
+   "chg_3mo_pct": 18.56,
    "pe": 31.65,
    "divyield": 3.01,
    "pb": 3.54,
    "price": 172.5,
    "rsi14": 65.34,
    "vol5_vs_vol20": 0.58,
-   "chg_3mo_pct": -0.58,
    "pos_52wk_pct": null
   },
   {
@@ -136,14 +133,13 @@
    "macd_golden": true,
    "volratio": 1.2,
    "sample_days": 140,
-   "chg_period": 6.9,
+   "chg_3mo_pct": 1.39,
    "pe": 8.19,
    "divyield": 3.17,
    "pb": 1.32,
    "price": 47.25,
    "rsi14": 54.47,
    "vol5_vs_vol20": 1.2,
-   "chg_3mo_pct": 6.9,
    "pos_52wk_pct": null
   },
   {
@@ -169,13 +165,12 @@
    "macd_golden": true,
    "volratio": 0.94,
    "sample_days": 140,
-   "chg_period": 2.07,
+   "chg_3mo_pct": -23.95,
    "divyield": 0.0,
    "pb": 0.55,
    "price": 5.43,
    "rsi14": 34.03,
    "vol5_vs_vol20": 0.94,
-   "chg_3mo_pct": 2.07,
    "pos_52wk_pct": null
   },
   {
@@ -201,14 +196,13 @@
    "macd_golden": false,
    "volratio": 1.11,
    "sample_days": 140,
-   "chg_period": 0.17,
+   "chg_3mo_pct": -1.48,
    "pe": 47.7,
    "divyield": 3.33,
    "pb": 1.36,
    "price": 30.05,
    "rsi14": 44.87,
    "vol5_vs_vol20": 1.11,
-   "chg_3mo_pct": 0.17,
    "pos_52wk_pct": null
   }
  ],
