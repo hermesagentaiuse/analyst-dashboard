@@ -14,20 +14,14 @@
   "tpex_etf": 16.2
  },
  "published": {
-  "date": "2026-12-18",
-  "wg_listed": 146.88,
-  "wg_otc": 174.97,
-  "wg_loan_億": 3915.5,
-  "wg_loan_otc_億": 1282.3,
-  "blave": 158.773
+  "date": "2026-12-21",
+  "wg_listed": null,
+  "wg_otc": null,
+  "wg_loan_億": null,
+  "wg_loan_otc_億": null,
+  "blave": 162.548
  },
  "published_series": [
-  {
-   "date": "2026-11-09",
-   "wg_listed": 139.43,
-   "wg_otc": 186.07,
-   "blave": 162.456
-  },
   {
    "date": "2026-11-10",
    "wg_listed": 145.32,
@@ -201,9 +195,15 @@
    "wg_listed": 146.88,
    "wg_otc": 174.97,
    "blave": 158.773
+  },
+  {
+   "date": "2026-12-21",
+   "wg_listed": null,
+   "wg_otc": null,
+   "blave": 162.548
   }
  ],
- "fetched_at": "2026-12-21T21:35:02",
+ "fetched_at": "2026-12-21T22:00:59",
  "level": "🟠 偏熱",
  "source": "TWSE legacy TOTAL 官方融資金額 + TPEx OpenAPI（2026-10-20 修正版：分母=實際借款，ETF=代號格式，含上櫃）"
 }
