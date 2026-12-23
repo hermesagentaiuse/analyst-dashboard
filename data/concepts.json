@@ -33041,10 +33041,12 @@
    "twse_daily": "cache",
    "tpex_daily": "cache"
   },
-  "found_openlist": 290,
+  "found_openlist": 289,
+  "found_mcp": 0,
+  "mcp_queried": 1,
   "codes_checked": 290,
-  "codes_found": 290,
-  "warnings": 14,
-  "at": "2026-12-23T09:31:59+00:00"
+  "codes_found": 289,
+  "warnings": 16,
+  "at": "2026-12-23T12:34:45+00:00"
  }
 }
