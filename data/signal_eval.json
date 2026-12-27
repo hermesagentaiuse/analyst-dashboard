@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26T21:33:14.381269+00:00",
+ "generated_at": "2026-12-27T06:46:23.260130+00:00",
  "benchmark": "0050",
  "entry": "提及隔一個交易日收盤進場（避免用到節目當下還不知道的價格）",
  "period": {
   "start": "2026-09-29",
-  "end": "2026-12-25"
+  "end": "2026-12-27"
  },
  "bench_ret_pct": -19.81,
- "labeled": 2238,
+ "labeled": 2239,
  "all": {
-  "n": 2238,
+  "n": 2239,
   "n5": 1903,
   "n20": 1405,
   "excess5_avg": -1.55,
@@ -21,7 +21,7 @@
  "by_stance": [
   {
    "label": "看多",
-   "n": 1305,
+   "n": 1304,
    "n5": 1117,
    "n20": 850,
    "excess5_avg": -1.66,
@@ -32,7 +32,7 @@
   },
   {
    "label": "看空",
-   "n": 190,
+   "n": 192,
    "n5": 178,
    "n20": 142,
    "excess5_avg": -0.52,
@@ -97,17 +97,6 @@
    "excess20_avg": -1.87,
    "excess20_med": 0.3,
    "beat20_pct": 51.0
-  },
-  {
-   "label": "Gooaye 股癌",
-   "n": 1,
-   "n5": 0,
-   "n20": 0,
-   "excess5_avg": null,
-   "beat5_pct": null,
-   "excess20_avg": null,
-   "excess20_med": null,
-   "beat20_pct": null
   }
  ],
  "by_channel": [
@@ -157,7 +146,7 @@
   },
   {
    "label": "Gooaye 股癌",
-   "n": 3,
+   "n": 4,
    "n5": 1,
    "n20": 1,
    "excess5_avg": -5.52,
@@ -183,11 +172,11 @@
   },
   {
    "label": "先跌 0–10%",
-   "n": 542,
-   "n5": 499,
-   "n20": 369,
-   "excess5_avg": -2.13,
-   "beat5_pct": 41.0,
+   "n": 534,
+   "n5": 491,
+   "n20": 361,
+   "excess5_avg": -2.19,
+   "beat5_pct": 42.0,
    "excess20_avg": -5.88,
    "excess20_med": -4.69,
    "beat20_pct": 35.0,
@@ -196,40 +185,40 @@
   },
   {
    "label": "先漲 0–10%",
-   "n": 325,
-   "n5": 280,
-   "n20": 234,
-   "excess5_avg": -1.35,
-   "beat5_pct": 36.0,
-   "excess20_avg": -7.64,
-   "excess20_med": -8.38,
+   "n": 314,
+   "n5": 269,
+   "n20": 223,
+   "excess5_avg": -1.5,
+   "beat5_pct": 35.0,
+   "excess20_avg": -7.74,
+   "excess20_med": -8.7,
    "beat20_pct": 29.0,
    "lo": 0,
    "hi": 10
   },
   {
    "label": "先漲 10–25%",
-   "n": 266,
-   "n5": 219,
-   "n20": 185,
-   "excess5_avg": -2.01,
-   "beat5_pct": 34.0,
-   "excess20_avg": -15.65,
-   "excess20_med": -17.03,
-   "beat20_pct": 12.0,
+   "n": 258,
+   "n5": 212,
+   "n20": 178,
+   "excess5_avg": -2.1,
+   "beat5_pct": 33.0,
+   "excess20_avg": -15.76,
+   "excess20_med": -16.74,
+   "beat20_pct": 11.0,
    "lo": 10,
    "hi": 25
   },
   {
    "label": "先漲 >25%",
-   "n": 180,
-   "n5": 124,
-   "n20": 108,
-   "excess5_avg": -1.35,
+   "n": 176,
+   "n5": 121,
+   "n20": 105,
+   "excess5_avg": -1.36,
    "beat5_pct": 34.0,
-   "excess20_avg": -17.58,
-   "excess20_med": -19.89,
-   "beat20_pct": 6.0,
+   "excess20_avg": -18.05,
+   "excess20_med": -20.35,
+   "beat20_pct": 5.0,
    "lo": 25,
    "hi": null
   }
@@ -250,7 +239,7 @@
   },
   {
    "label": "普通（4–14 次）",
-   "n": 433,
+   "n": 434,
    "n5": 333,
    "n20": 270,
    "excess5_avg": -1.79,
