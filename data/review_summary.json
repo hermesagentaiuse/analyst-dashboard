@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-29T00:15:55+08:00",
- "pending": 1,
- "needs_human": 12,
+ "generated_at": "2026-12-29T05:30:45+08:00",
+ "pending": 0,
+ "needs_human": 13,
  "by_status": {
   "rejected": 1997,
   "resolved": 2141,
@@ -14,11 +14,11 @@
  },
  "this_run": {
   "resolved": 0,
-  "rejected": 4,
+  "rejected": 0,
   "still_open": 1,
   "llm_labeled": 0,
   "llm_verdicts": {},
-  "mcp_calls": 1
+  "mcp_calls": 0
  },
  "needs_human_list": [
   {
@@ -116,6 +116,14 @@
    "date": "2026-12-22",
    "reason": "ambiguous",
    "snippet": " 00:28:48,456 喝個水 幫我念一下 762 00:28:48,456 --> 00:28:53,622 好 2027產能第四季幾乎賣完 763 00"
+  },
+  {
+   "code": "2033",
+   "channel": "s178",
+   "video_id": "FIwfsiTjHUA",
+   "date": "2026-12-28",
+   "reason": "ambiguous",
+   "snippet": "為美中談判保留空間嘛 是不是 10天期滿 OK嗎 那批對美國農民傷害最深 因為對中國採購泡湯了 來 可是你看 記憶體搶到2033年 今天群聯還拉起來 三星海力士"
   }
  ]
 }
