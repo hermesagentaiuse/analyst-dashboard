@@ -203,7 +203,7 @@
    "blave": 159.008
   }
  ],
- "fetched_at": "2026-12-30T10:21:29",
+ "fetched_at": "2026-12-30T12:52:12",
  "level": "🟠 偏熱",
  "source": "TWSE legacy TOTAL 官方融資金額 + TPEx OpenAPI（2026-10-20 修正版：分母=實際借款，ETF=代號格式，含上櫃）"
 }
