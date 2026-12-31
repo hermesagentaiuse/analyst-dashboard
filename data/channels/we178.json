@@ -2,7 +2,7 @@
  "id": "we178",
  "name": "鐘崑禎",
  "color": "#3e8ef7",
- "generated_at": "2026-12-31T05:57:01.498623+00:00",
+ "generated_at": "2026-12-31T06:52:11.518152+00:00",
  "report_date": "2026-12-31",
  "report_title": "🎬 傳奇投資大師委員會 — 深度分析報告",
  "codes": [
@@ -119,7 +119,7 @@
    "macd_dif": 12.01,
    "macd_sig": 6.95,
    "macd_golden": true,
-   "volratio": 1.91,
+   "volratio": 1.92,
    "sample_days": 146,
    "chg_3mo_pct": 53.45,
    "pe": 25.11,
@@ -127,7 +127,7 @@
    "pb": 6.89,
    "price": 255.5,
    "rsi14": 76.66,
-   "vol5_vs_vol20": 1.91,
+   "vol5_vs_vol20": 1.92,
    "pos_52wk_pct": null
   },
   {
@@ -151,7 +151,7 @@
    "macd_dif": 40.74,
    "macd_sig": 27.96,
    "macd_golden": true,
-   "volratio": 0.72,
+   "volratio": 0.73,
    "sample_days": 146,
    "chg_3mo_pct": -9.17,
    "pe": 23.34,
@@ -159,7 +159,7 @@
    "pb": 11.62,
    "price": 1875.0,
    "rsi14": 59.52,
-   "vol5_vs_vol20": 0.72,
+   "vol5_vs_vol20": 0.73,
    "pos_52wk_pct": null
   },
   {
@@ -215,7 +215,7 @@
    "macd_dif": 40.77,
    "macd_sig": 112.38,
    "macd_golden": false,
-   "volratio": 0.68,
+   "volratio": 0.69,
    "sample_days": 146,
    "chg_3mo_pct": 0.38,
    "pe": 43.39,
@@ -223,7 +223,7 @@
    "pb": 5.31,
    "price": 3965.0,
    "rsi14": 48.0,
-   "vol5_vs_vol20": 0.68,
+   "vol5_vs_vol20": 0.69,
    "pos_52wk_pct": null
   },
   {
@@ -375,7 +375,7 @@
    "macd_dif": 0.26,
    "macd_sig": -1.48,
    "macd_golden": true,
-   "volratio": 0.69,
+   "volratio": 0.7,
    "sample_days": 146,
    "chg_3mo_pct": -11.61,
    "pe": 13.64,
@@ -383,7 +383,7 @@
    "pb": 1.6,
    "price": 224.5,
    "rsi14": 51.7,
-   "vol5_vs_vol20": 0.69,
+   "vol5_vs_vol20": 0.7,
    "pos_52wk_pct": null
   },
   {
@@ -599,14 +599,14 @@
    "macd_dif": 22.9,
    "macd_sig": 14.82,
    "macd_golden": true,
-   "volratio": 1.45,
+   "volratio": 1.46,
    "sample_days": 146,
    "chg_3mo_pct": 125.28,
    "divyield": 0.0,
    "pb": 12.92,
    "price": 164.0,
    "rsi14": 84.35,
-   "vol5_vs_vol20": 1.45,
+   "vol5_vs_vol20": 1.46,
    "pos_52wk_pct": null
   },
   {
@@ -662,7 +662,7 @@
    "macd_dif": 26.99,
    "macd_sig": 23.09,
    "macd_golden": true,
-   "volratio": 1.13,
+   "volratio": 1.14,
    "sample_days": 146,
    "chg_3mo_pct": 35.11,
    "pe": 62.86,
@@ -670,7 +670,7 @@
    "pb": 8.0,
    "price": 317.5,
    "rsi14": 67.98,
-   "vol5_vs_vol20": 1.13,
+   "vol5_vs_vol20": 1.14,
    "pos_52wk_pct": null
   },
   {

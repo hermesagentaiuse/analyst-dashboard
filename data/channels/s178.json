@@ -2,7 +2,7 @@
  "id": "s178",
  "name": "郭哲榮",
  "color": "#30a46c",
- "generated_at": "2026-12-31T05:58:40.663789+00:00",
+ "generated_at": "2026-12-31T06:53:54.612691+00:00",
  "report_date": "2026-12-30",
  "report_title": "【郭哲榮 s178】投資委員會分析報告",
  "codes": [
@@ -57,12 +57,12 @@
    "macd_dif": -1.41,
    "macd_sig": -2.02,
    "macd_golden": true,
-   "volratio": 0.53,
+   "volratio": 0.54,
    "sample_days": 146,
    "chg_3mo_pct": -21.6,
    "price": 90.9,
    "rsi14": 48.36,
-   "vol5_vs_vol20": 0.53,
+   "vol5_vs_vol20": 0.54,
    "pos_52wk_pct": null
   },
   {
@@ -182,7 +182,7 @@
    "macd_dif": -39.76,
    "macd_sig": -48.72,
    "macd_golden": true,
-   "volratio": 0.94,
+   "volratio": 0.95,
    "sample_days": 146,
    "chg_3mo_pct": -52.68,
    "pe": 32.66,
@@ -190,7 +190,7 @@
    "pb": 5.83,
    "price": 627.0,
    "rsi14": 47.02,
-   "vol5_vs_vol20": 0.94,
+   "vol5_vs_vol20": 0.95,
    "pos_52wk_pct": null
   },
   {
@@ -214,7 +214,7 @@
    "macd_dif": 0.26,
    "macd_sig": -1.48,
    "macd_golden": true,
-   "volratio": 0.69,
+   "volratio": 0.7,
    "sample_days": 146,
    "chg_3mo_pct": -11.61,
    "pe": 13.64,
@@ -222,7 +222,7 @@
    "pb": 1.6,
    "price": 224.5,
    "rsi14": 51.7,
-   "vol5_vs_vol20": 0.69,
+   "vol5_vs_vol20": 0.7,
    "pos_52wk_pct": null
   },
   {
@@ -438,7 +438,7 @@
    "macd_dif": -90.9,
    "macd_sig": -102.79,
    "macd_golden": true,
-   "volratio": 1.22,
+   "volratio": 1.23,
    "sample_days": 146,
    "chg_3mo_pct": -67.59,
    "pe": 39.31,
@@ -446,7 +446,7 @@
    "pb": 6.0,
    "price": 484.5,
    "rsi14": 35.88,
-   "vol5_vs_vol20": 1.22,
+   "vol5_vs_vol20": 1.23,
    "pos_52wk_pct": null
   },
   {
