@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T20:02:12.461666+08:00",
- "report_date": "2027-01-01",
+ "generated_at": "2027-01-02T20:02:21.960291+08:00",
+ "report_date": "2027-01-02",
  "count": 6,
  "dates": [
   "2026-10-16",
@@ -78,7 +78,8 @@
   "2026-12-29",
   "2026-12-30",
   "2026-12-31",
-  "2027-01-01"
+  "2027-01-01",
+  "2027-01-02"
  ],
  "stocks": [
   {
@@ -104,7 +105,7 @@
    "pe": 33.48,
    "pb": 9.1,
    "divyield": 1.04,
-   "ret_90d_pct": -38.07,
+   "ret_90d_pct": -40.27,
    "max_dd_pct": -56.1,
    "pos_in_range_pct": 17.0,
    "hi90": 2050.0,
@@ -137,7 +138,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -24.2,
+    "diff_90d_pct": -26.4,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -233,7 +234,7 @@
    "fund": {
     "code": "2308",
     "name": "台達電",
-    "checked_at": "2027-01-01T12:01:34Z",
+    "checked_at": "2027-01-02T12:01:31Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -292,12 +293,6 @@
         "foreign": -898788.0,
         "trust": -95024.0,
         "total": -993812.0
-       },
-       {
-        "date": "20261224",
-        "foreign": 861871.0,
-        "trust": -107398.0,
-        "total": 754473.0
        }
       ],
       "verdict": "無連續買超",
@@ -358,13 +353,13 @@
    "pe": 32.45,
    "pb": 5.79,
    "divyield": 0.32,
-   "ret_90d_pct": -31.64,
+   "ret_90d_pct": -30.04,
    "max_dd_pct": -59.8,
    "pos_in_range_pct": 12.0,
    "hi90": 1325.0,
    "lo90": 532.0,
    "heat": {
-    "mentions_30d": 46,
+    "mentions_30d": 44,
     "mentions_90d": 93,
     "channels_30d": [
      "何基鼎",
@@ -391,7 +386,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -17.8,
+    "diff_90d_pct": -16.2,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -493,7 +488,7 @@
    "fund": {
     "code": "3037",
     "name": "欣興",
-    "checked_at": "2027-01-01T12:01:35Z",
+    "checked_at": "2027-01-02T12:01:36Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -552,12 +547,6 @@
         "foreign": 626880.0,
         "trust": 1064904.0,
         "total": 1691784.0
-       },
-       {
-        "date": "20261224",
-        "foreign": 1719317.0,
-        "trust": -1087436.0,
-        "total": 631881.0
        }
       ],
       "verdict": "無連續買超",
@@ -618,7 +607,7 @@
    "pe": 13.94,
    "pb": 4.91,
    "divyield": 10.39,
-   "ret_90d_pct": -36.16,
+   "ret_90d_pct": -38.4,
    "max_dd_pct": -48.3,
    "pos_in_range_pct": 21.0,
    "hi90": 2565.0,
@@ -648,7 +637,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": -22.3,
+    "diff_90d_pct": -24.6,
     "label": "顯著弱勢（資金流失警訊）"
    },
    "levels": {
@@ -750,7 +739,7 @@
    "fund": {
     "code": "6669",
     "name": "緯穎",
-    "checked_at": "2027-01-01T12:01:37Z",
+    "checked_at": "2027-01-02T12:01:41Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -809,12 +798,6 @@
         "foreign": -452982.0,
         "trust": 447399.0,
         "total": -5583.0
-       },
-       {
-        "date": "20261224",
-        "foreign": -1573940.0,
-        "trust": 3922578.0,
-        "total": 2348638.0
        }
       ],
       "verdict": "無連續買超",
@@ -875,7 +858,7 @@
    "pe": 41.93,
    "pb": 21.09,
    "divyield": 1.87,
-   "ret_90d_pct": -9.97,
+   "ret_90d_pct": -12.87,
    "max_dd_pct": -43.5,
    "pos_in_range_pct": 70.0,
    "hi90": 746.0,
@@ -895,8 +878,8 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": 3.9,
-    "label": "相對強勢"
+    "diff_90d_pct": 1.0,
+    "label": "與大盤同步"
    },
    "levels": {
     "stop_short": {
@@ -1006,7 +989,7 @@
    "fund": {
     "code": "1519",
     "name": "華城",
-    "checked_at": "2027-01-01T12:01:38Z",
+    "checked_at": "2027-01-02T12:01:46Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -1065,12 +1048,6 @@
         "foreign": 34750.0,
         "trust": -2151.0,
         "total": 32599.0
-       },
-       {
-        "date": "20261224",
-        "foreign": -108164.0,
-        "trust": 303000.0,
-        "total": 194836.0
        }
       ],
       "verdict": "無連續買超",
@@ -1131,13 +1108,13 @@
    "pe": null,
    "pb": null,
    "divyield": null,
-   "ret_90d_pct": -9.75,
+   "ret_90d_pct": -10.42,
    "max_dd_pct": -40.4,
    "pos_in_range_pct": 54.0,
    "hi90": 2215.0,
    "lo90": 1320.0,
    "heat": {
-    "mentions_30d": 28,
+    "mentions_30d": 26,
     "mentions_90d": 70,
     "channels_30d": [
      "何基鼎",
@@ -1164,7 +1141,7 @@
     ]
    },
    "rel_strength": {
-    "diff_90d_pct": 4.1,
+    "diff_90d_pct": 3.4,
     "label": "相對強勢"
    },
    "levels": {
@@ -1275,7 +1252,7 @@
    "fund": {
     "code": "8299",
     "name": "群聯",
-    "checked_at": "2027-01-01T12:01:40Z",
+    "checked_at": "2027-01-02T12:01:51Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -1309,7 +1286,7 @@
       "how": "砸錢方向對+毛利率升=有效擴張；報表無單列購置欄位，此為投資活動淨流出(含債券)廣義代理，僅看趨勢"
      },
      "4_法人5日買超": {
-      "streak_days": 5,
+      "streak_days": 4,
       "recent": [
        {
         "date": "20261231",
@@ -1334,15 +1311,9 @@
         "foreign": -425144.0,
         "trust": 1319327.0,
         "total": 796566.0
-       },
-       {
-        "date": "20261224",
-        "foreign": 286839.0,
-        "trust": -2000.0,
-        "total": 220849.0
        }
       ],
-      "verdict": "連續買超5日✓",
+      "verdict": "偏多",
       "how": "單日是雜訊，連續5日外資+投信同買才是共識"
      },
      "6_月營收YoY": {
@@ -1399,7 +1370,7 @@
    "pe": 12.71,
    "pb": 7.93,
    "divyield": 4.23,
-   "ret_90d_pct": -8.79,
+   "ret_90d_pct": -11.78,
    "max_dd_pct": -38.8,
    "pos_in_range_pct": 25.0,
    "hi90": 1335.0,
@@ -1411,8 +1382,8 @@
     "recent": []
    },
    "rel_strength": {
-    "diff_90d_pct": 5.1,
-    "label": "相對強勢"
+    "diff_90d_pct": 2.1,
+    "label": "與大盤同步"
    },
    "levels": {
     "stop_short": {
@@ -1513,7 +1484,7 @@
    "fund": {
     "code": "2404",
     "name": "漢唐",
-    "checked_at": "2027-01-01T12:01:53Z",
+    "checked_at": "2027-01-02T12:02:05Z",
     "items": {
      "1_毛利率趨勢": {
       "series": [
@@ -1572,12 +1543,6 @@
         "foreign": -324914.0,
         "trust": 556909.0,
         "total": 231995.0
-       },
-       {
-        "date": "20261224",
-        "foreign": -93727.0,
-        "trust": 0.0,
-        "total": -93727.0
        }
       ],
       "verdict": "無連續買超",
